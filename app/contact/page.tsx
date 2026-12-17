@@ -10,6 +10,7 @@ import { HoursTable } from "@/components/home/HoursTable";
 import { LiveHoursTable } from "@/components/home/LiveLists";
 import { LiveBadge } from "@/components/home/LiveStatus";
 import { ReviewsLine } from "@/components/home/ReviewsLine";
+import { SocialLinks } from "@/components/SocialLinks";
 import { StatusBadgePlaceholder } from "@/components/home/StatusBadge";
 import { images, site } from "@/content/site";
 
@@ -111,6 +112,7 @@ export default function ContactPage() {
               the door. There&apos;s parking nearby.
             </p>
             <p className="mt-4 text-ink-quiet">Plus Code {site.plusCode}.</p>
+            <SocialLinks className="mt-4 text-ink-soft" />
             <ReviewsLine />
           </div>
 

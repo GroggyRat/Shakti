@@ -41,6 +41,7 @@ export function restaurantJsonLd() {
     acceptsReservations: false,
     openingHoursSpecification: openingHoursSpecification(),
     hasMenu: `${site.url}/menu`,
+    ...(site.social.length > 0 && { sameAs: site.social.map((s) => s.url) }),
   };
 }
 

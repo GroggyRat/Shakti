@@ -204,5 +204,5 @@ Do one step per session. Run `npm run build` and lint after each one, fix errors
 - Public holiday hours
 - Owner or chef story for `/about`
 - Google pin coordinates, rating and listing URL
-- Social media links
+- Social media links: done (Facebook, Instagram, TikTok in `content/site.ts`)
 - Real photos to replace the two stand-ins, and a sharper storefront photo

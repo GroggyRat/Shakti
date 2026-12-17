@@ -122,8 +122,17 @@ export const site = {
     listingUrl: null as string | null,
   },
 
-  // TODO: Facebook, Instagram or TikTok links, if Shakti has them
-  social: [] as { label: string; url: string }[],
+  social: [
+    {
+      label: "Facebook",
+      url: "https://www.facebook.com/people/Shakti-Vegetarian-Restaurant/61583569161408/",
+    },
+    {
+      label: "Instagram",
+      url: "https://www.instagram.com/shaktivegeterianrestaurant/",
+    },
+    { label: "TikTok", url: "https://www.tiktok.com/@shakti.vegetarian" },
+  ] as { label: string; url: string }[],
 
   credit: {
     label: "Pushed to production by KaiTech",

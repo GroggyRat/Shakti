@@ -50,8 +50,9 @@ export default function PrivacyPage() {
             <h2>Links to other services</h2>
             <p>
               &ldquo;Get directions&rdquo; opens Google Maps, and the call
-              buttons open your phone&apos;s dialler. Once you leave this site,
-              that service&apos;s own privacy policy applies.
+              buttons open your phone&apos;s dialler. The Facebook, Instagram
+              and TikTok links open those sites. Once you leave this site, that
+              service&apos;s own privacy policy applies.
             </p>
           </section>
 
