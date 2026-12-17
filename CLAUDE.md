@@ -124,8 +124,9 @@ The previous version had this and the client wants it back. Use Fiji time (`Paci
 - `getFijiNow()` gives the weekday (0 to 6) and minutes since midnight
 - `isOpenNow`: Tuesday to Friday 540 to 1020 minutes, Saturday and Sunday 540 to 840, Monday never
 - Badge text, exactly:
-  - Open: "Open now, until 5 PM" (or "until 2 PM" on weekends), as green text with a green dot (no pill or border: the client removed it)
-  - Before 9 on an open day: "Closed now, opens at 9 AM today", as red text with a red dot
+  - Open: "Open now, until 5 PM" (or "until 2 PM" on weekends)
+  - Before 9 on an open day: "Closed now, opens at 9 AM today"
+  - Style (client's request: no pill, no dot, nothing that looks like a status widget): one line in Cormorant italic like "Vanakkam.", with "Open now" in green or "Closed now" in red and the rest in the soft text colour
   - Otherwise: "Closed now, opens tomorrow at 9 AM", or "Closed now, opens Tuesday at 9 AM" when the next open day is not tomorrow
 - "Now" line, shown only while open:
   - Before 11:00: "Breakfast thaalis are on until 11."

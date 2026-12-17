@@ -7,19 +7,17 @@ export function StatusBadge({ initial }: { initial: FijiNow }) {
   const now = useFijiNow(initial) ?? initial;
   const { open, badge } = getStatus(now);
 
+  // "Open now" / "Closed now" leads in the badge colour; the rest is quiet.
+  const cut = badge.indexOf(", ");
+  const lead = cut === -1 ? badge : badge.slice(0, cut);
+  const rest = cut === -1 ? "" : badge.slice(cut);
+
   return (
-    <p
-      className={`flex min-h-9 items-center gap-2.5 text-base font-semibold ${
-        open ? "text-open" : "text-closed"
-      }`}
-    >
-      <span
-        aria-hidden="true"
-        className={`size-2 shrink-0 rounded-full ${
-          open ? "bg-open" : "bg-closed"
-        }`}
-      />
-      {badge}
+    <p className="flex min-h-9 items-baseline font-display-italic text-[1.55rem] leading-tight italic md:text-[1.75rem]">
+      <span>
+        <span className={open ? "text-open" : "text-closed"}>{lead}</span>
+        <span className="text-ink-soft">{rest}</span>
+      </span>
     </p>
   );
 }
