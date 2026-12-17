@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/content/site";
 import { Container } from "./Container";
 
@@ -16,7 +17,13 @@ export function Footer() {
             {phone.display}
           </a>
         </p>
-        <p>
+        <p className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <Link
+            href="/privacy"
+            className="text-ink-soft underline-offset-4 hover:text-gold-hover hover:underline"
+          >
+            Privacy
+          </Link>
           <a
             href={credit.url}
             target="_blank"

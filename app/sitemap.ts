@@ -10,5 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         item.href === "/menu" ? ("weekly" as const) : ("monthly" as const),
       priority: item.href === "/menu" ? 0.9 : 0.6,
     })),
+    { url: `${site.url}/privacy`, changeFrequency: "yearly", priority: 0.2 },
   ];
 }
