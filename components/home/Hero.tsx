@@ -4,7 +4,7 @@ import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { dosa, formatPrice, vada } from "@/content/menu";
 import { site } from "@/content/site";
-import { HeroEmblem } from "./HeroEmblem";
+import { HeroArt } from "@/components/hero3d/HeroArt";
 import { LiveBadge, LiveNowLine } from "./LiveStatus";
 import { StatusBadgePlaceholder } from "./StatusBadge";
 
@@ -22,7 +22,7 @@ export function Hero() {
             <LiveBadge />
           </Suspense>
 
-          <h1 className="mt-6 text-[4.5rem] leading-[0.95] italic sm:text-[6rem] lg:text-[7.5rem]">
+          <h1 className="mt-6 font-display-italic text-[4.5rem] leading-[0.95] italic sm:text-[6rem] lg:text-[7.5rem]">
             Vanakkam.
           </h1>
 
@@ -50,8 +50,8 @@ export function Hero() {
           fill
           className="mx-auto aspect-[3/4] w-full max-w-[300px] md:max-w-[440px]"
         >
-          {/* Step 5 mounts the 3D chilli here; this stays as its fallback */}
-          <HeroEmblem />
+          {/* 3D chilli on capable devices, flat SVG chilli otherwise */}
+          <HeroArt />
         </ArchFrame>
       </Container>
     </section>

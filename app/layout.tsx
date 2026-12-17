@@ -6,11 +6,22 @@ import { Header } from "@/components/Header";
 import { MobileBar } from "@/components/MobileBar";
 import "./globals.css";
 
+// Headings. Only used below the hero on most pages, so not preloaded.
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
   weight: ["500"],
-  style: ["normal", "italic"],
+  style: ["normal"],
+  display: "swap",
+  preload: false,
+});
+
+// The hero's italic "Vanakkam.": preloaded for the first paint.
+const cormorantItalic = Cormorant_Garamond({
+  variable: "--font-cormorant-italic",
+  subsets: ["latin"],
+  weight: ["500"],
+  style: ["italic"],
   display: "swap",
 });
 
@@ -39,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-FJ"
-      className={`${cormorant.variable} ${mulish.variable} antialiased`}
+      className={`${cormorant.variable} ${cormorantItalic.variable} ${mulish.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col pb-[76px] md:pb-0">
         <a

@@ -22,6 +22,7 @@
   --color-closed: #e0674a;
 
   --font-display: var(--font-cormorant), Georgia, serif;
+  --font-display-italic: var(--font-cormorant-italic), Georgia, serif;
   --font-body: var(--font-mulish), system-ui, sans-serif;
 
   --container-site: 1160px;
