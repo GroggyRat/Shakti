@@ -113,7 +113,7 @@ Use this wording exactly.
 4. **Breakfast band** (`#2a1209`): podi idli in an arch. Heading "Breakfast, 9 to 11". "Any morning thaali is $15 and comes with sambar and chutney." Then the three thaalis as plain rows, then the link "Full menu and prices".
 5. **Specials:** heading "Specials, 11 to 2" (the line about Wednesday and Thursday was removed at the client's request). A two-column list: day / dish / price. Today's row gets a small gold "Today" tag.
 6. **Find us** (`#2a1209`): full-width storefront photo. Then heading "45 Howell Road, Samabula", the line "Next door to the Sangam Temple. From the road you'll see gold lotuses on the glass and "Vanakkam" above the door. There's parking nearby.", the hours table with today's row highlighted, "Public holidays, call first.", and the "Get directions" and "Call 905 5764" buttons.
-7. **Footer:** "Shakti Veg. Restaurant, 45 Howell Road, Samabula. 905 5764" and the link "Website by KaiTech" to https://kaitechfj.com
+7. **Footer:** "Shakti Veg. Restaurant, 45 Howell Road, Samabula. 905 5764" and the link "Pushed to production by KaiTech" to https://kaitechfj.com (wording chosen by the client)
 
 On phones (under 768px): the columns stack, the hero arch goes below the text and narrows to about 300px, and a fixed bottom bar shows "Get directions" (gold) and "Call" (outline). The photo arches stay in their step order and scale down.
 

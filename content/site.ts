@@ -126,7 +126,7 @@ export const site = {
   social: [] as { label: string; url: string }[],
 
   credit: {
-    label: "Website by KaiTech",
+    label: "Pushed to production by KaiTech",
     url: "https://kaitechfj.com",
   },
 };
