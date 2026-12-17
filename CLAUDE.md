@@ -12,7 +12,7 @@ Read this whole file before writing code. `design/home-reference.html` is the ap
 
 ## Pages
 
-`/` home, `/menu`, `/groups` (groups and catering), `/contact`. (`/about` was dropped at the client's request until the owner's story arrives; it redirects to `/contact`, which carries the room photo and the inside details.) Every page uses the same header, footer and look as the home reference. `/privacy` (added at the client's request) is a plain policy that states only what the site really does: no cookies, no forms, links to other services, questions by phone. (The client removed the visit-counts and hosting sections.) It is linked from the footer, not the nav.
+`/` home, `/menu`, `/groups` (groups and catering), `/contact`. (`/about` was dropped at the client's request until the owner's story arrives; it redirects to `/contact`, which carries the room photo and the inside details.) Every page uses the same header, footer and look as the home reference. `/privacy` (added at the client's request) is a plain policy that states only what the site really does: no cookies, no forms, links to other services, questions by phone. (The client removed the visit-counts and hosting sections.) It is linked from the footer, not the nav. A custom 404 (`app/not-found.tsx`, added at the client's request) has the lotus arch, "That page isn't here." and buttons to the menu and home.
 
 ## Business facts
 
