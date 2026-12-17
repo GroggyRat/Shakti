@@ -16,7 +16,7 @@ export function NavLinks() {
             <Link
               href={item.href}
               aria-current={current ? "page" : undefined}
-              className={`hover:text-gold-hover inline-flex min-h-11 items-center text-[0.95rem] font-semibold transition-colors ${
+              className={`inline-flex min-h-11 items-center text-[0.95rem] font-semibold transition-colors hover:text-gold-hover ${
                 current ? "text-gold-text" : "text-ink-soft"
               }`}
             >

@@ -5,13 +5,13 @@ export function Footer() {
   const { address, phone, credit } = site;
 
   return (
-    <footer className="border-gold/25 text-ink-quiet border-t py-10 text-[0.95rem]">
+    <footer className="border-t border-gold/25 py-10 text-[0.95rem] text-ink-quiet">
       <Container className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <p>
           {site.name}, {address.street}, {address.suburb}.{" "}
           <a
             href={phone.tel}
-            className="text-ink-soft hover:text-gold-hover whitespace-nowrap"
+            className="whitespace-nowrap text-ink-soft hover:text-gold-hover"
           >
             {phone.display}
           </a>
@@ -21,7 +21,7 @@ export function Footer() {
             href={credit.url}
             target="_blank"
             rel="noopener"
-            className="text-gold-text hover:text-gold-hover underline-offset-4 hover:underline"
+            className="text-gold-text underline-offset-4 hover:text-gold-hover hover:underline"
           >
             {credit.label}
           </a>

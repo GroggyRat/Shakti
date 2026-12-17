@@ -22,6 +22,7 @@ type Props = {
   fill?: boolean;
   className?: string;
   innerClassName?: string;
+  style?: CSSProperties;
 };
 
 /**
@@ -37,19 +38,20 @@ export function ArchFrame({
   fill = false,
   className = "",
   innerClassName = "",
+  style: styleProp,
 }: Props) {
-  const style: CSSProperties | undefined =
-    borderOpacity < 1
-      ? {
-          borderColor: `color-mix(in srgb, var(--color-gold) ${Math.round(
-            borderOpacity * 100,
-          )}%, transparent)`,
-        }
-      : undefined;
+  const style: CSSProperties = {
+    ...styleProp,
+    ...(borderOpacity < 1 && {
+      borderColor: `color-mix(in srgb, var(--color-gold) ${Math.round(
+        borderOpacity * 100,
+      )}%, transparent)`,
+    }),
+  };
 
   return (
     <div
-      className={`border-gold rounded-[999px_999px_4px_4px] border p-1.5 md:p-2 ${className}`}
+      className={`rounded-[999px_999px_4px_4px] border border-gold p-1.5 md:p-2 ${className}`}
       style={style}
     >
       <div

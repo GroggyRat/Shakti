@@ -46,7 +46,7 @@ export function Logo({
         </g>
       </svg>
       {tagline && (
-        <span className="text-leaf mt-0.5 text-[0.68rem] leading-none font-semibold tracking-[0.02em]">
+        <span className="mt-0.5 text-[0.68rem] leading-none font-semibold tracking-[0.02em] text-leaf">
           Veg. Restaurant
         </span>
       )}
