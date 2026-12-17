@@ -28,7 +28,10 @@ export function FindUs({ id = "find-us" }: { id?: string }) {
         style={{ objectPosition: storefront.position }}
       />
 
-      <Container className="mt-12 grid gap-10 md:mt-16 md:grid-cols-2 md:gap-16">
+      <Container
+        data-reveal
+        className="mt-12 grid gap-10 md:mt-16 md:grid-cols-2 md:gap-16"
+      >
         <div>
           <h2 className="text-[2.75rem] md:text-[3.5rem]">
             {site.address.street}, {site.address.suburb}

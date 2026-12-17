@@ -1,6 +1,6 @@
 import { ArchFrame } from "@/components/ArchFrame";
 import { Section } from "@/components/Section";
-import { images, type SiteImage } from "@/content/site";
+import { images, site, type SiteImage } from "@/content/site";
 
 // Three arches that step down left to right, like the painted arches on
 // Shakti's dining room wall. Not an even row.
@@ -15,7 +15,7 @@ export function SteppedArches() {
     <Section>
       <div className="grid items-end gap-10 md:grid-cols-[1.55fr_1fr] md:gap-14">
         <div className="flex items-end gap-3 sm:gap-5">
-          {arches.map(({ image, flex, border }) => (
+          {arches.map(({ image, flex, border }, i) => (
             <ArchFrame
               key={image.src}
               image={{
@@ -24,20 +24,25 @@ export function SteppedArches() {
                   "(min-width: 1160px) 260px, (min-width: 768px) 22vw, 33vw",
               }}
               borderOpacity={border}
+              revealDelay={i * 160}
               className="aspect-[3/5] min-w-0"
               style={{ flex }}
             />
           ))}
         </div>
 
-        <div className="space-y-5 text-lg text-ink-soft md:pb-4 md:text-xl">
+        <div
+          data-reveal
+          className="space-y-5 text-lg text-ink-soft md:pb-4 md:text-xl"
+        >
           <p>
-            The arches are from the dining room wall. Each one holds a painting,
-            and the first is a Kathakali dancer.
+            Inside it&apos;s green booths, rattan lamps and timber walls.
+            Painted arches run along the dining room wall, starting with a
+            Kathakali dancer.
           </p>
           <p>
-            Eat in at the green booths or take it away. Card and M-PAiSA are
-            fine.
+            Sit down for a dosa, or call {site.phone.display} and take it away.
+            Card and M&#8209;PAiSA are fine, and there&apos;s parking nearby.
           </p>
         </div>
       </div>

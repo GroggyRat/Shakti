@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Mulish } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { ClickTracking } from "@/components/analytics/ClickTracking";
+import { RevealObserver } from "@/components/RevealObserver";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MobileBar } from "@/components/MobileBar";
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MobileBar />
         <Analytics />
         <ClickTracking />
+        <RevealObserver />
       </body>
     </html>
   );

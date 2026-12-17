@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Suspense } from "react";
+import { Suspense, type CSSProperties } from "react";
 import { openGraphFor } from "@/lib/seo";
 import { ArchFrame } from "@/components/ArchFrame";
 import { Button } from "@/components/Button";
@@ -29,17 +29,24 @@ const payment = site.payment
   // Keep "M-PAiSA" on one line
   .replace("-", "\u2011");
 
+const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
+
 export default function ContactPage() {
   return (
     <>
       <section data-track-place="contact" className="py-12 md:py-20">
         <Container className="grid items-center gap-12 md:grid-cols-2 md:gap-16">
           <div>
-            <Suspense fallback={<StatusBadgePlaceholder />}>
-              <LiveBadge />
-            </Suspense>
+            <div className="rise-in">
+              <Suspense fallback={<StatusBadgePlaceholder />}>
+                <LiveBadge />
+              </Suspense>
+            </div>
 
-            <h1 className="mt-6 font-display-italic text-[3.75rem] leading-[0.95] italic sm:text-[4.5rem] lg:text-[5.5rem]">
+            <h1
+              style={delay(90)}
+              className="rise-in mt-6 font-display-italic text-[3.75rem] leading-[0.95] italic sm:text-[4.5rem] lg:text-[5.5rem]"
+            >
               Call{" "}
               <a
                 href={site.phone.tel}
@@ -50,12 +57,18 @@ export default function ContactPage() {
               .
             </h1>
 
-            <p className="mt-6 max-w-[30rem] text-lg text-ink-soft md:text-xl">
+            <p
+              style={delay(180)}
+              className="rise-only mt-6 max-w-[30rem] text-lg text-ink-soft md:text-xl"
+            >
               Orders and group pre-orders are by phone. Or come in: Shakti is on
               Howell Road in Samabula, next door to the Sangam Temple.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div
+              style={delay(260)}
+              className="rise-in mt-8 flex flex-wrap gap-3"
+            >
               <Button href={site.directionsUrl}>Get directions</Button>
               <Button href={site.phone.tel} variant="secondary">
                 Call {site.phone.display}
@@ -64,7 +77,10 @@ export default function ContactPage() {
           </div>
 
           {/* Never in an arch. Shown near its own 860px width so it stays sharp. */}
-          <div className="rounded-[4px] border border-gold p-1.5 md:p-2">
+          <div
+            style={delay(200)}
+            className="rise-only rounded-[4px] border border-gold p-1.5 md:p-2"
+          >
             <Image
               src={storefront.src}
               alt={storefront.alt}
@@ -81,6 +97,7 @@ export default function ContactPage() {
 
       <Section band>
         <div
+          data-reveal
           data-track-place="find-us"
           className="grid gap-10 md:grid-cols-2 md:gap-16"
         >
@@ -115,7 +132,7 @@ export default function ContactPage() {
             className="mx-auto aspect-[3/4] w-full max-w-[300px] md:max-w-[380px]"
           />
 
-          <div>
+          <div data-reveal>
             <h2 className="text-[2.75rem] md:text-[3.5rem]">Inside</h2>
             <div className="mt-4 space-y-5 text-lg text-ink-soft md:text-xl">
               <p>

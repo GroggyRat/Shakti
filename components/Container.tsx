@@ -1,14 +1,13 @@
-import type { ReactNode } from "react";
+import type { ComponentProps } from "react";
 
+/** Content width 1160px with 24px side padding. */
 export function Container({
   children,
   className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+  ...rest
+}: ComponentProps<"div">) {
   return (
-    <div className={`mx-auto w-full max-w-site px-6 ${className}`}>
+    <div className={`mx-auto w-full max-w-site px-6 ${className}`} {...rest}>
       {children}
     </div>
   );

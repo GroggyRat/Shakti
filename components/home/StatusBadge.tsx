@@ -9,13 +9,15 @@ export function StatusBadge({ initial }: { initial: FijiNow }) {
 
   return (
     <p
-      className={`inline-flex min-h-9 items-center gap-2.5 rounded-full border px-3.5 py-1 text-[0.95rem] font-semibold text-ink ${
-        open ? "border-open" : "border-closed"
+      className={`flex min-h-9 items-center gap-2.5 text-base font-semibold ${
+        open ? "text-open" : "text-closed"
       }`}
     >
       <span
         aria-hidden="true"
-        className={`size-2 rounded-full ${open ? "bg-open" : "bg-closed"}`}
+        className={`size-2 shrink-0 rounded-full ${
+          open ? "bg-open" : "bg-closed"
+        }`}
       />
       {badge}
     </p>

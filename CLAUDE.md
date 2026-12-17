@@ -88,6 +88,7 @@ This site was rejected once for looking like a template and for "AI" filler. Do 
 - Glows, gradient washes, blurred colour blobs, glassmorphism, drop shadows on cards
 - Small uppercase letter-spaced labels above headings ("OUR STORY", "01 / 04")
 - Scroll progress bars, chapter numbers, "scroll down" hints
+- Looping or attention-seeking motion. The client asked for animations, so there is a quiet set in `app/globals.css`: the hero rises in on load, arches rise from their base as they scroll into view (the stepped three in step order), and sections fade up. Each plays once. All of it is off with `prefers-reduced-motion`. Never fade the page's LCP text or image (use `rise-only`).
 - Emoji, icon grids, stat counters, testimonial carousels, fake reviews
 - Taglines and filler copy: "experience", "journey", "authentic flavours await", "crafted with love", "a feast for the senses", or any line that could sit on any restaurant's site
 - Lists of three adjectives, rhetorical questions, exclamation marks, closing lines that sum up
@@ -103,13 +104,13 @@ Use this wording exactly.
 2. **Hero:** left column:
    - The open/closed badge (see the next section)
    - "Vanakkam."
-   - "Dosa from $12, four medu vada for $5. All vegetarian, on Howell Road next door to the Sangam Temple."
+   - "A 100% vegetarian South Indian restaurant on Howell Road, next door to the Sangam Temple. Dosa from $12, four medu vada for $5." (changed at the client's request: "100% vegetarian" must sit under the hero heading)
    - The "now" line, when there is one
    - Buttons "Get directions" and "Call 905 5764"
 
    Right column: the arch with the 3D chilli on the gold lotus.
 
-3. **Stepped arches:** interior photo, dosa spread, vada table. Text beside them, as two paragraphs: "The arches are from the dining room wall. Each one holds a painting, and the first is a Kathakali dancer." and "Eat in at the green booths or take it away. Card and M-PAiSA are fine."
+3. **Stepped arches:** interior photo, dosa spread, vada table. Text beside them, as two paragraphs (rewritten at the client's request): "Inside it's green booths, rattan lamps and timber walls. Painted arches run along the dining room wall, starting with a Kathakali dancer." and "Sit down for a dosa, or call 905 5764 and take it away. Card and M-PAiSA are fine, and there's parking nearby."
 4. **Breakfast band** (`#2a1209`): podi idli in an arch. Heading "Breakfast, 9 to 11". "Any morning thaali is $15 and comes with sambar and chutney." Then the three thaalis as plain rows, then the link "Full menu and prices".
 5. **Specials:** heading "Specials, 11 to 2", with "Wednesday and Thursday have none, the full menu is on." beside it. A two-column list: day / dish / price. Today's row gets a small gold "Today" tag.
 6. **Find us** (`#2a1209`): full-width storefront photo. Then heading "45 Howell Road, Samabula", the line "Next door to the Sangam Temple. From the road you'll see gold lotuses on the glass and "Vanakkam" above the door. There's parking nearby.", the hours table with today's row highlighted, "Public holidays, call first.", and the "Get directions" and "Call 905 5764" buttons.
@@ -124,8 +125,8 @@ The previous version had this and the client wants it back. Use Fiji time (`Paci
 - `getFijiNow()` gives the weekday (0 to 6) and minutes since midnight
 - `isOpenNow`: Tuesday to Friday 540 to 1020 minutes, Saturday and Sunday 540 to 840, Monday never
 - Badge text, exactly:
-  - Open: "Open now, until 5 PM" (or "until 2 PM" on weekends), with a green dot and border
-  - Before 9 on an open day: "Closed now, opens at 9 AM today", with a red dot and border
+  - Open: "Open now, until 5 PM" (or "until 2 PM" on weekends), as green text with a green dot (no pill or border: the client removed it)
+  - Before 9 on an open day: "Closed now, opens at 9 AM today", as red text with a red dot
   - Otherwise: "Closed now, opens tomorrow at 9 AM", or "Closed now, opens Tuesday at 9 AM" when the next open day is not tomorrow
 - "Now" line, shown only while open:
   - Before 11:00: "Breakfast thaalis are on until 11."
@@ -139,8 +140,8 @@ The previous version had this and the client wants it back. Use Fiji time (`Paci
 ## The 3D chilli
 
 - An R3F scene inside the hero arch: Shakti's red chilli with its green stalk, standing on a flat gold line-drawn lotus
-- Start from the geometry in `design/chilli-emblem-threejs-reference.js`. Make the chilli properly round, not a flat cut-out, with glossy red skin and one warm key light.
-- Movement: a slow sway left and right (about 6 seconds a cycle). It turns with scroll position while the hero is on screen. On desktop it leans slightly toward the pointer. Nothing else moves.
+- Start from the geometry in `design/chilli-emblem-threejs-reference.js`. Make the chilli properly round, not a flat cut-out, with glossy red skin, one warm key light and soft reflections from three's built-in RoomEnvironment (without it the far side goes black and looks fake). The green cap hugs the shoulder; the leaf grows from the stalk.
+- Movement: a slow sway left and right (about 6 seconds a cycle). It turns with scroll position while the hero is on screen. On desktop it leans slightly toward the pointer. Nothing else on the chilli moves.
 - No glow, bloom, particles or background effects
 - Load it with `next/dynamic` and `ssr: false` after the page is idle. Use `frameloop="demand"` when it is off screen. Cap `dpr` at 1.75.
 - Show the flat SVG chilli instead (from the reference HTML) when:

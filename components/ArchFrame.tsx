@@ -23,6 +23,10 @@ type Props = {
   className?: string;
   innerClassName?: string;
   style?: CSSProperties;
+  /** Rise up from the base when scrolled into view. Default on. */
+  reveal?: boolean;
+  /** Stagger for the reveal, in ms. */
+  revealDelay?: number;
 };
 
 /**
@@ -39,9 +43,12 @@ export function ArchFrame({
   className = "",
   innerClassName = "",
   style: styleProp,
+  reveal = true,
+  revealDelay = 0,
 }: Props) {
   const style: CSSProperties = {
     ...styleProp,
+    ...(revealDelay > 0 && { "--delay": `${revealDelay}ms` }),
     ...(borderOpacity < 1 && {
       borderColor: `color-mix(in srgb, var(--color-gold) ${Math.round(
         borderOpacity * 100,
@@ -51,6 +58,7 @@ export function ArchFrame({
 
   return (
     <div
+      data-reveal={reveal ? "arch" : undefined}
       className={`rounded-[999px_999px_4px_4px] border border-gold p-1.5 md:p-2 ${className}`}
       style={style}
     >

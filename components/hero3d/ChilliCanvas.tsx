@@ -9,9 +9,12 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 const RED = "#d83a12";
 const GREEN = "#3dae2b";
+/** The cap and stalk are a deeper green than the leaf, as on a real chilli. */
+const STALK_GREEN = "#24741a";
 const GOLD = "#d1aa55";
 
 /** Seconds for one full sway left and right. */
@@ -86,6 +89,15 @@ function chilliRadius(t: number): number {
   return Math.max(0.006, R * (1 - Math.pow(k, 1.55)) * (1 - 0.12 * k));
 }
 
+/** The first part of the body, for the green cap that hugs the shoulder. */
+const CAP_END = 0.075;
+const capCurve = new THREE.CatmullRomCurve3(
+  Array.from({ length: 8 }, (_, i) =>
+    chilliCurve.getPointAt((i / 7) * CAP_END),
+  ),
+);
+const capRadius = (t: number) => chilliRadius(t * CAP_END) * 1.06 + 0.004;
+
 /** Where the tip sits, so the chilli can stand and rock on it. */
 const TIP = chilliCurve.getPointAt(1);
 
@@ -110,9 +122,13 @@ function leafGeometry(): THREE.BufferGeometry {
     bevelSegments: 2,
     curveSegments: 16,
   });
-  geo.center();
+  // Base of the leaf at the origin, so it can be placed on the stalk
+  geo.translate(0, 0, -0.006);
   return geo;
 }
+
+/** Where the leaf grows from the stalk. */
+const LEAF_AT = stalkCurve.getPointAt(0.3);
 
 /** The lotus, as line segments, matching the flat SVG emblem. */
 function lotusGeometry(): THREE.BufferGeometry {
@@ -169,6 +185,7 @@ function Chilli({ scroll, pointer }: Motion) {
   const geos = useMemo(
     () => ({
       body: taperedTube(chilliCurve, chilliRadius),
+      cap: taperedTube(capCurve, capRadius, 16, 40),
       stalk: taperedTube(stalkCurve, (t) => 0.045 * (1 - 0.45 * t), 24, 12),
       leaf: leafGeometry(),
     }),
@@ -204,21 +221,24 @@ function Chilli({ scroll, pointer }: Motion) {
               color={RED}
               roughness={0.28}
               clearcoat={1}
-              clearcoatRoughness={0.12}
+              clearcoatRoughness={0.18}
             />
           </mesh>
-          {/* green cap where the stalk meets the chilli */}
-          <mesh position={[0.06, 1.0, 0]} scale={[0.2, 0.07, 0.2]}>
-            <sphereGeometry args={[1, 32, 16]} />
-            <meshStandardMaterial color={GREEN} roughness={0.55} />
+          {/* green cap hugging the shoulder, where the stalk meets it */}
+          <mesh geometry={geos.cap}>
+            <meshStandardMaterial
+              color={STALK_GREEN}
+              roughness={0.5}
+              side={THREE.DoubleSide}
+            />
           </mesh>
           <mesh geometry={geos.stalk}>
-            <meshStandardMaterial color={GREEN} roughness={0.55} />
+            <meshStandardMaterial color={STALK_GREEN} roughness={0.5} />
           </mesh>
           <mesh
             geometry={geos.leaf}
-            position={[0.24, 1.34, 0.02]}
-            rotation={[0.2, -0.3, 0.5]}
+            position={[LEAF_AT.x, LEAF_AT.y, LEAF_AT.z]}
+            rotation={[0.25, -0.35, 0.55]}
           >
             <meshStandardMaterial
               color={GREEN}
@@ -292,17 +312,26 @@ export default function ChilliCanvas({ onReady }: { onReady?: () => void }) {
         dpr={[1, 1.75]}
         camera={{ position: [0, 0, 6.2], fov: 32 }}
         gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
-        onCreated={({ gl }) => {
+        onCreated={({ gl, scene }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
+          gl.toneMappingExposure = 1.0;
+          // Soft room reflections, so the far side of the chilli isn't black
+          const pmrem = new THREE.PMREMGenerator(gl);
+          scene.environment = pmrem.fromScene(
+            new RoomEnvironment(),
+            0.04,
+          ).texture;
+          scene.environmentIntensity = 0.28;
+          pmrem.dispose();
           // Wait one frame so the chilli is drawn before the swap
           requestAnimationFrame(() => onReady?.());
         }}
         aria-hidden="true"
       >
-        <ambientLight intensity={0.35} color="#f3dcc0" />
+        <ambientLight intensity={0.12} color="#f3dcc0" />
         <directionalLight
           position={[2.5, 3, 4]}
-          intensity={2.6}
+          intensity={2.2}
           color="#ffd7a6"
         />
         <Chilli scroll={scroll} pointer={pointer} />

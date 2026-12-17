@@ -18,7 +18,7 @@ export function Breakfast() {
           className="mx-auto aspect-[4/5] w-full max-w-[300px] md:max-w-[380px]"
         />
 
-        <div>
+        <div data-reveal>
           <h2 className="text-[2.75rem] md:text-[3.5rem]">
             Breakfast, 9 to 11
           </h2>

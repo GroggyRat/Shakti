@@ -9,7 +9,7 @@ type Props = {
 };
 
 const base =
-  "inline-flex min-h-11 items-center justify-center rounded-btn px-5 py-2.5 text-base font-bold leading-tight transition-colors";
+  "inline-flex min-h-11 items-center justify-center rounded-btn px-5 py-2.5 text-base font-bold leading-tight transition-colors lift";
 
 const variants = {
   // Gold fill, dark text
