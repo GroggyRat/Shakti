@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* Brand tokens. Values come from CLAUDE.md, "Look". */
+@theme {
+  --color-page: #1d0d06;
+  --color-band: #2a1209;
+  --color-arch: #2b140a;
+
+  --color-ink: #efe6d4;
+  --color-ink-soft: #cdbfa6;
+  --color-ink-quiet: #b9ab92;
+
+  --color-gold: #d1aa55;
+  --color-gold-text: #e8c877;
+  --color-gold-hover: #f3dc9f;
+
+  /* Logo colours: only used in the chilli */
+  --color-chilli: #d83a12;
+  --color-leaf: #3dae2b;
+
+  --color-open: #7ccf5f;
+  --color-closed: #e0674a;
+
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-mulish), system-ui, sans-serif;
+
+  --container-site: 1160px;
+  --radius-btn: 4px;
+}
+
+@layer base {
+  html {
+    background: var(--color-page);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.1;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-hover);
+    outline-offset: 3px;
+  }
+}
