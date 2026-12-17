@@ -10,7 +10,7 @@ export function Header() {
     <header className="border-gold/25 bg-page border-b">
       <Container className="flex flex-wrap items-center justify-between gap-x-8 py-3">
         <Link href="/" aria-label={`${site.name}, home`} className="py-1">
-          <Logo />
+          <Logo tagline className="h-10 md:h-12" />
         </Link>
 
         <nav
