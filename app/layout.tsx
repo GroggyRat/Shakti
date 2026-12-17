@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Mulish } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { ClickTracking } from "@/components/analytics/ClickTracking";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MobileBar } from "@/components/MobileBar";
+import { site } from "@/content/site";
+import { description, openGraphFor, shareImage } from "@/lib/seo";
 import "./globals.css";
 
 // Headings. Only used below the hero on most pages, so not preloaded.
@@ -33,13 +36,15 @@ const mulish = Mulish({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://shakti.com.fj"),
+  metadataBase: new URL(site.url),
   title: {
     default: "Shakti Veg. Restaurant · South Indian in Samabula, Suva",
     template: "%s · Shakti Veg. Restaurant, Suva",
   },
-  // TODO (step 6): final 150-character description, Open Graph image,
-  // canonical URLs, favicons from the traced chilli.
+  description,
+  applicationName: site.name,
+  openGraph: openGraphFor("/"),
+  twitter: { card: "summary_large_image", images: [shareImage] },
 };
 
 export const viewport: Viewport = {
@@ -66,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <MobileBar />
         <Analytics />
+        <ClickTracking />
       </body>
     </html>
   );

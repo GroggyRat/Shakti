@@ -113,6 +113,8 @@ export const site = {
   // Google reviews: type these in by hand from Shakti's Google listing.
   // The reviews line stays hidden while any of them is empty.
   // TODO: rating, review count, date checked and listing URL
+  // e.g. rating: 4.6, reviewCount: 87, checkedOn: "2026-12-17",
+  //      listingUrl: "https://maps.app.goo.gl/..."
   google: {
     rating: null as number | null,
     reviewCount: null as number | null,

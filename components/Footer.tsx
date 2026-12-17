@@ -11,7 +11,7 @@ export function Footer() {
           {site.name}, {address.street}, {address.suburb}.{" "}
           <a
             href={phone.tel}
-            className="whitespace-nowrap text-ink-soft hover:text-gold-hover"
+            className="whitespace-nowrap text-ink-soft underline decoration-gold/50 underline-offset-4 hover:text-gold-hover"
           >
             {phone.display}
           </a>

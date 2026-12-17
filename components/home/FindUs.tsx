@@ -5,13 +5,18 @@ import { Container } from "@/components/Container";
 import { images, site } from "@/content/site";
 import { HoursTable } from "./HoursTable";
 import { LiveHoursTable } from "./LiveLists";
+import { ReviewsLine } from "./ReviewsLine";
 
 const { storefront } = images;
 
 /** The Find us block. On /contact it follows the page's h1. */
 export function FindUs({ id = "find-us" }: { id?: string }) {
   return (
-    <section id={id} className="bg-band pb-14 md:pb-20">
+    <section
+      id={id}
+      data-track-place="find-us"
+      className="bg-band pb-14 md:pb-20"
+    >
       {/* Never in an arch: full width so the sign is recognisable */}
       <Image
         src={storefront.src}
@@ -47,6 +52,7 @@ export function FindUs({ id = "find-us" }: { id?: string }) {
               Call {site.phone.display}
             </Button>
           </div>
+          <ReviewsLine />
         </div>
       </Container>
     </section>

@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import { Button } from "@/components/Button";
 import { MenuRow } from "@/components/MenuRow";
 import { Section } from "@/components/Section";
 import { formatPrice, preOrder } from "@/content/menu";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = { title: "Groups and catering" };
+export const metadata: Metadata = {
+  title: "Groups and catering",
+  alternates: { canonical: "/groups" },
+  openGraph: openGraphFor("/groups"),
+};
 
 const price = preOrder.items[0]?.price;
 
 export default function GroupsPage() {
   return (
-    <Section>
+    <Section data-track-place="groups">
       <div className="grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
         <div>
           <h1 className="text-[3.5rem] md:text-[4.5rem]">

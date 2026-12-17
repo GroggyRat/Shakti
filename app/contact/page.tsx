@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import { Container } from "@/components/Container";
 import { FindUs } from "@/components/home/FindUs";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = {
+  title: "Contact",
+  alternates: { canonical: "/contact" },
+  openGraph: openGraphFor("/contact"),
+};
 
 export default function ContactPage() {
   return (

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
+import { MenuView } from "@/components/analytics/MenuView";
 import { Container } from "@/components/Container";
 import { MenuRow } from "@/components/MenuRow";
 import {
@@ -9,7 +11,11 @@ import {
 } from "@/content/menu";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = { title: "Menu" };
+export const metadata: Metadata = {
+  title: "Menu",
+  alternates: { canonical: "/menu" },
+  openGraph: openGraphFor("/menu"),
+};
 
 const DAY = [
   "Sunday",
@@ -36,6 +42,7 @@ const links = [
 export default function MenuPage() {
   return (
     <>
+      <MenuView />
       <Container className="pt-12 md:pt-16 print:pt-0">
         <h1 className="text-[3.5rem] md:text-[4.5rem] print:text-[2.25rem]">
           Menu

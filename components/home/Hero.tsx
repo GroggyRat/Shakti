@@ -15,7 +15,7 @@ const meduVada = vada.items.find((i) => i.name === "Medu Vada");
 
 export function Hero() {
   return (
-    <section className="py-12 md:py-20">
+    <section data-track-place="hero" className="py-12 md:py-20">
       <Container className="grid items-center gap-12 md:grid-cols-[1.08fr_0.92fr] md:gap-16">
         <div>
           <Suspense fallback={<StatusBadgePlaceholder />}>

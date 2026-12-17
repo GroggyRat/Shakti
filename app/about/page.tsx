@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import Link from "next/link";
 import { ArchFrame } from "@/components/ArchFrame";
 import { Section } from "@/components/Section";
 import { images, site } from "@/content/site";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = {
+  title: "About",
+  alternates: { canonical: "/about" },
+  openGraph: openGraphFor("/about"),
+};
 
 // "Cash, card and M-PAiSA"
 const payment = site.payment
