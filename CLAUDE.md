@@ -111,7 +111,7 @@ Use this wording exactly.
 
 3. **Stepped arches:** interior photo, dosa spread, vada table. Text beside them, as two paragraphs (rewritten at the client's request): "Inside it's green booths, rattan lamps and timber walls. Painted arches run along the dining room wall, starting with a Kathakali dancer." and "Sit down for a dosa, or call 905 5764 and take it away. Card and M-PAiSA are fine, and there's parking nearby."
 4. **Breakfast band** (`#2a1209`): podi idli in an arch. Heading "Breakfast, 9 to 11". "Any morning thaali is $15 and comes with sambar and chutney." Then the three thaalis as plain rows, then the link "Full menu and prices".
-5. **Specials:** heading "Specials, 11 to 2", with "Wednesday and Thursday have none, the full menu is on." beside it. A two-column list: day / dish / price. Today's row gets a small gold "Today" tag.
+5. **Specials:** heading "Specials, 11 to 2" (the line about Wednesday and Thursday was removed at the client's request). A two-column list: day / dish / price. Today's row gets a small gold "Today" tag.
 6. **Find us** (`#2a1209`): full-width storefront photo. Then heading "45 Howell Road, Samabula", the line "Next door to the Sangam Temple. From the road you'll see gold lotuses on the glass and "Vanakkam" above the door. There's parking nearby.", the hours table with today's row highlighted, "Public holidays, call first.", and the "Get directions" and "Call 905 5764" buttons.
 7. **Footer:** "Shakti Veg. Restaurant, 45 Howell Road, Samabula. 905 5764" and the link "Website by KaiTech" to https://kaitechfj.com
 
@@ -136,10 +136,10 @@ The previous version had this and the client wants it back. Use Fiji time (`Paci
 - Render on the server for the first paint, then re-check on the client every 60 seconds
 - Unit tests: Monday 10:00 (closed, opens tomorrow). Tuesday 08:30 (opens at 9 today). Tuesday 10:00 (open, breakfast line). Friday 12:30 (special line). Thursday 12:30 (lunch line). Saturday 13:59 (open until 2). Sunday 14:00 (closed, opens Tuesday).
 
-## The hero lotus and the KaiTech easter egg
+## The hero lotus
 
 - The chilli (3D and flat) was removed at the client's request. The hero arch holds only the gold line-drawn lotus (`components/home/HeroEmblem.tsx`), static, like the lotuses on Shakti's glass. Do not put a chilli, 3D scene or any interactive feature back in the hero.
-- KaiTech's easter egg (`components/KaitechEgg.tsx`): typing "kaitech" anywhere, or tapping the hero lotus seven times, redraws the lotus once and opens a small gold-bordered card with the "Website by KaiTech" credit and a link to https://kaitechfj.com. Escape or Close dismisses it. Nothing on the page points to it; a console note tells developers. Tracked as the `kaitech_egg` analytics event. The redraw is skipped with reduced motion.
+- No easter egg for now: the client turned down the "kaitech" one and the alternatives.
 
 ## Images (`public/images`)
 
@@ -170,7 +170,7 @@ Never caption or describe a stand-in photo as Shakti's food. Keep `approved` fla
   - `content/site.ts` holds `googleRating`, `googleReviewCount`, `ratingCheckedOn` and the Maps listing URL, typed in by hand
   - Show them as a small line under Find us, with a "Read the reviews on Google" link
   - Hide the line while the values are empty
-- `sitemap.xml`, `robots.txt`, canonical URLs, and favicons from the traced logo's chilli
+- `sitemap.xml`, `robots.txt`, canonical URLs, and favicons from the traced logo: the full "Shakti" wordmark on a dark rounded square (client's request)
 
 ## Other pages
 
@@ -186,7 +186,7 @@ Do one step per session. Run `npm run build` and lint after each one, fix errors
 2. Content: `content/menu.ts`, `content/site.ts`, `lib/hours.ts` and its tests
 3. Home page, matching `design/home-reference.html`, with the lotus in the hero
 4. `/menu`, `/about`, `/groups`, `/contact`
-5. (Was the R3F chilli; removed at the client's request. Replaced by the KaiTech easter egg.)
+5. (Was the R3F chilli; removed at the client's request. )
 6. Walk-in features: JSON-LD, metadata, analytics events, reviews line, sitemap
 7. Pre-launch check:
    - Lighthouse mobile: Performance 90+, Accessibility 95+, SEO 100, CLS under 0.05
