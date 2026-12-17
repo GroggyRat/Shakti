@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample: pour filter coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #1d0d06; --arch: #2b140a; --ink: #efe6d4; --soft: #cdbfa6; --quiet: #b9ab92;
+    --gold: #d1aa55; --gold-text: #e8c877;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--page); color: var(--ink);
+    font-family: Mulish, system-ui, sans-serif; display: grid; place-items: center; padding: 32px 20px; }
+  .wrap { width: min(420px, 100%); }
+  .note { color: var(--quiet); font-size: 14px; margin: 0 0 18px; }
+  .arch { border: 1px solid var(--gold); border-radius: 999px 999px 4px 4px; padding: 8px; aspect-ratio: 3 / 4; }
+  .arch-in { width: 100%; height: 100%; border-radius: 999px 999px 2px 2px; overflow: hidden;
+    background: var(--arch); position: relative; }
+  svg { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+  svg:active { cursor: grabbing; }
+  .line { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linejoin: round; }
+  .done { position: absolute; inset: auto 0 10% 0; text-align: center; opacity: 0;
+    transition: opacity .8s; pointer-events: none; }
+  .done.show { opacity: 1; pointer-events: auto; }
+  .done p { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 30px; }
+  .done small { display: block; color: var(--soft); font-size: 15px; margin-top: 4px; }
+  .done button { margin-top: 14px; font: 700 15px Mulish, sans-serif; color: var(--gold-text); background: none;
+    border: 1px solid var(--gold); border-radius: 4px; padding: 8px 16px; cursor: pointer; }
+  .hint { color: var(--soft); font-size: 15px; margin: 20px 0 0; }
+  .meter { margin-top: 12px; height: 2px; background: rgba(209,170,85,.25); }
+  .meter i { display: block; height: 100%; width: 0; background: var(--gold); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="note">Sample 2 of 2. Replaces the chilli in the hero arch.</p>
+
+  <div class="arch"><div class="arch-in">
+    <svg id="scene" viewBox="0 0 300 400" aria-label="Pour filter coffee between a tumbler and a davara">
+      <defs>
+        <clipPath id="clipTop"><path id="clipTopPath"/></clipPath>
+        <clipPath id="clipBottom"><path id="clipBottomPath"/></clipPath>
+      </defs>
+      <path id="stream" fill="none" stroke="#7a4524" stroke-linecap="round"/>
+      <g id="bubbles"></g>
+      <g id="bottom"></g>
+      <g id="top"></g>
+    </svg>
+    <div class="done" id="done">
+      <p>Filter coffee</p>
+      <small>Ask at the counter</small>
+      <button id="again">Pour again</button>
+    </div>
+  </div></div>
+
+  <p class="hint" id="hint">Press and hold to pour. Drag up to pour from higher, which makes more froth.</p>
+  <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const COFFEE = "#7a4524", FROTH = "#e9d6b4";
+
+// Vessel outlines, drawn around (0,0) = middle of the base.
+// Tumbler: tall, slightly flared. Davara: wide bowl with a rim.
+const shapes = {
+  tumbler: { outline: "M-24 -96 L-19 0 L19 0 L24 -96", inner: "M-23 -95 L-18.5 -1 L18.5 -1 L23 -95 Z", h: 95, lip: [-24, -96], rim: "M-27 -96 h54" },
+  davara:  { outline: "M-58 -40 C-56 -10 -40 0 -26 0 L26 0 C40 0 56 -10 58 -40", inner: "M-57 -39 C-55 -10 -40 -1 -26 -1 L26 -1 C40 -1 55 -10 57 -39 Z", h: 39, lip: [-58, -40], rim: "M-64 -40 h128" },
+};
+
+// Each vessel holds part of one serving (0..1). The top one pours.
+let state;
+function reset() {
+  state = { topType: "tumbler", top: 1, bottom: 0, froth: 0, pours: 0,
+    pouring: false, lift: 0.35, liftTarget: 0.35, tilt: 0, done: false };
+  document.getElementById("done").classList.remove("show");
+  document.getElementById("hint").style.opacity = 1;
+}
+reset();
+
+function vessel(groupId, type, x, y, angle, level, froth, clipId) {
+  const s = shapes[type];
+  const g = document.getElementById(groupId);
+  g.setAttribute("transform", `translate(${x} ${y}) rotate(${angle})`);
+  document.getElementById(clipId + "Path").setAttribute("d", s.inner);
+  // Liquid stays level: draw it counter-rotated, clipped to the vessel
+  // A full vessel stops short of the rim so the froth shows
+  const surface = -s.h * 0.86 * level;
+  const frothH = level > 0.02 ? 2 + froth * 9 : 0;
+  g.innerHTML = `
+    <g clip-path="url(#${clipId})">
+      <g transform="rotate(${-angle})">
+        <rect x="-90" y="${surface}" width="180" height="200" fill="${COFFEE}"/>
+        <rect x="-90" y="${surface - frothH}" width="180" height="${frothH}" fill="${FROTH}" opacity="${level > 0.02 ? 0.95 : 0}"/>
+      </g>
+    </g>
+    <path class="line" d="${s.outline}"/>
+    <path class="line" d="${s.rim}"/>`;
+  return s;
+}
+
+// World position of a point given in a vessel's own coordinates
+function toWorld([px, py], x, y, angle) {
+  const a = angle * Math.PI / 180;
+  return [x + px * Math.cos(a) - py * Math.sin(a), y + px * Math.sin(a) + py * Math.cos(a)];
+}
+
+const svg = document.getElementById("scene");
+function pointerY(e) {
+  const r = svg.getBoundingClientRect();
+  return (e.clientY - r.top) / r.height; // 0 top .. 1 bottom
+}
+svg.addEventListener("pointerdown", (e) => {
+  if (state.done) return;
+  svg.setPointerCapture(e.pointerId);
+  state.pouring = true;
+  state.liftTarget = Math.min(1, Math.max(0, (0.62 - pointerY(e)) / 0.45));
+});
+svg.addEventListener("pointermove", (e) => {
+  if (!state.pouring) return;
+  state.liftTarget = Math.min(1, Math.max(0, (0.62 - pointerY(e)) / 0.45));
+});
+const stop = () => { state.pouring = false; };
+svg.addEventListener("pointerup", stop);
+svg.addEventListener("pointercancel", stop);
+document.getElementById("again").addEventListener("click", reset);
+
+let last = performance.now();
+const bubbles = document.getElementById("bubbles");
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const st = state;
+  if (st.done) {
+    // Finish: just the full vessel, centred, with its froth
+    vessel("bottom", st.topType === "tumbler" ? "davara" : "tumbler", 150, 232, 0, 1, st.froth, "clipBottom");
+    document.getElementById("top").innerHTML = "";
+    bubbles.innerHTML = "";
+    document.getElementById("stream").style.opacity = 0;
+    requestAnimationFrame(frame);
+    return;
+  }
+  const bottomType = st.topType === "tumbler" ? "davara" : "tumbler";
+
+  st.lift += (st.liftTarget - st.lift) * Math.min(1, dt * 6);
+  const wantTilt = st.pouring && st.top > 0 ? -(38 + (1 - st.top) * 40) : 0;
+  st.tilt += (wantTilt - st.tilt) * Math.min(1, dt * 7);
+
+  // Positions: the receiver sits low, the pourer is held up and to the right
+  const bx = 132, by = 352;
+  const tx = 196, ty = 250 - st.lift * 130;
+
+  // Pour once the vessel is tipped far enough
+  const flowing = st.pouring && st.top > 0 && st.tilt < -30;
+  if (flowing) {
+    const amount = Math.min(st.top, dt * 0.42);
+    st.top -= amount; st.bottom += amount;
+    st.froth = Math.min(1, st.froth + amount * (0.12 + st.lift * 0.5));
+  }
+
+  vessel("bottom", bottomType, bx, by, 0, st.bottom, st.froth, "clipBottom");
+  const ts = vessel("top", st.topType, tx, ty, st.tilt, st.top, st.froth, "clipTop");
+
+  // The stream, from the lip down to the surface below
+  const stream = document.getElementById("stream");
+  const surfaceY = by - shapes[bottomType].h * st.bottom;
+  if (flowing) {
+    const [lx, ly] = toWorld(ts.lip, tx, ty, st.tilt);
+    const fall = surfaceY - ly;
+    stream.setAttribute("d", `M${lx} ${ly} C${lx - 10} ${ly + 8} ${lx - 14} ${ly + fall * 0.4} ${lx - 14} ${surfaceY}`);
+    stream.setAttribute("stroke-width", 3 + st.lift * 1.5);
+    stream.style.opacity = 1;
+    // a few froth bubbles where it lands
+    if (Math.random() < 0.6) {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", lx - 14 + (Math.random() - 0.5) * 24);
+      c.setAttribute("cy", surfaceY - 2 - Math.random() * 4);
+      c.setAttribute("r", 1 + Math.random() * 2.2);
+      c.setAttribute("fill", FROTH);
+      c.dataset.born = now;
+      bubbles.appendChild(c);
+    }
+  } else {
+    stream.style.opacity = 0;
+  }
+  for (const c of [...bubbles.children]) {
+    const age = (now - c.dataset.born) / 900;
+    if (age > 1) c.remove(); else c.setAttribute("opacity", 1 - age);
+  }
+
+  // When the top vessel is empty and the pour is let go, swap them
+  if (!st.pouring && st.top <= 0.001 && Math.abs(st.tilt) < 2 && !st.done) {
+    st.pours += 1;
+    if (st.froth >= 0.98 || st.pours >= 4) {
+      st.done = true;
+      // End with the coffee in the tumbler, the way it's served
+      if (bottomType !== "tumbler") { st.topType = "davara"; }
+      document.getElementById("done").classList.add("show");
+      document.getElementById("hint").style.opacity = 0;
+    } else {
+      st.topType = bottomType; st.top = st.bottom; st.bottom = 0;
+    }
+  }
+  document.getElementById("meter").style.width = `${Math.round(st.froth * 100)}%`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
