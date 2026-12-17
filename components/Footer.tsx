@@ -5,7 +5,7 @@ export function Footer() {
   const { address, phone, credit } = site;
 
   return (
-    <footer className="border-t border-gold/25 py-10 text-[0.95rem] text-ink-quiet">
+    <footer className="border-t border-gold/25 py-10 text-[0.95rem] text-ink-quiet print:hidden">
       <Container className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <p>
           {site.name}, {address.street}, {address.suburb}.{" "}

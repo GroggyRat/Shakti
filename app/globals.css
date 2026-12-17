@@ -54,3 +54,31 @@
     outline-offset: 3px;
   }
 }
+
+/* Print the menu on A4: dark text on white, no site chrome. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  :root {
+    --color-page: #fff;
+    --color-band: #fff;
+    --color-ink: #000;
+    --color-ink-soft: #222;
+    --color-ink-quiet: #444;
+    --color-gold: #888;
+    --color-gold-text: #000;
+  }
+
+  html,
+  body {
+    background: #fff;
+    font-size: 10pt;
+  }
+
+  body {
+    padding-bottom: 0 !important;
+  }
+}

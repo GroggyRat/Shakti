@@ -7,7 +7,7 @@ import { NavLinks } from "./NavLinks";
 
 export function Header() {
   return (
-    <header className="border-b border-gold/25 bg-page">
+    <header className="border-b border-gold/25 bg-page print:hidden">
       <Container className="flex flex-wrap items-center justify-between gap-x-8 py-3">
         <Link href="/" aria-label={`${site.name}, home`} className="py-1">
           <Logo tagline className="h-10 md:h-12" />

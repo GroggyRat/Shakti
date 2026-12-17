@@ -8,9 +8,10 @@ import { LiveHoursTable } from "./LiveLists";
 
 const { storefront } = images;
 
-export function FindUs() {
+/** The Find us block. On /contact it follows the page's h1. */
+export function FindUs({ id = "find-us" }: { id?: string }) {
   return (
-    <section id="find-us" className="bg-band pb-14 md:pb-20">
+    <section id={id} className="bg-band pb-14 md:pb-20">
       {/* Never in an arch: full width so the sign is recognisable */}
       <Image
         src={storefront.src}
