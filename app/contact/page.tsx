@@ -26,7 +26,7 @@ export default function ContactPage() {
           for orders and group pre-orders. Plus Code {site.plusCode}.
         </p>
       </Container>
-      <FindUs />
+      <FindUs priority />
     </>
   );
 }

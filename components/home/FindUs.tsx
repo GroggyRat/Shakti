@@ -9,8 +9,17 @@ import { ReviewsLine } from "./ReviewsLine";
 
 const { storefront } = images;
 
-/** The Find us block. On /contact it follows the page's h1. */
-export function FindUs({ id = "find-us" }: { id?: string }) {
+/**
+ * The Find us block. On /contact it follows the page's h1, so the storefront
+ * photo is in the first screen there and loads with priority.
+ */
+export function FindUs({
+  id = "find-us",
+  priority = false,
+}: {
+  id?: string;
+  priority?: boolean;
+}) {
   return (
     <section
       id={id}
@@ -24,6 +33,7 @@ export function FindUs({ id = "find-us" }: { id?: string }) {
         width={storefront.width}
         height={storefront.height}
         sizes="100vw"
+        priority={priority}
         className="h-[420px] w-full object-cover md:h-[600px]"
         style={{ objectPosition: storefront.position }}
       />
