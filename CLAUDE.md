@@ -103,7 +103,7 @@ Use this wording exactly.
 2. **Hero:** left column:
    - The open/closed badge (see the next section)
    - "Vanakkam."
-   - "A 100% vegetarian South Indian restaurant on Howell Road, next door to the Sangam Temple. Dosa from $12, four medu vada for $5." (changed at the client's request: "100% vegetarian" must sit under the hero heading)
+   - "A 100% vegetarian South Indian restaurant on Howell Road, next door to the Sangam Temple." (changed at the client's request: "100% vegetarian" must sit under the hero heading, and the dosa and vada prices were removed)
    - The "now" line, when there is one
    - Buttons "Get directions" and "Call 905 5764"
 

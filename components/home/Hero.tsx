@@ -2,16 +2,10 @@ import { Suspense, type CSSProperties } from "react";
 import { ArchFrame } from "@/components/ArchFrame";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
-import { dosa, formatPrice, vada } from "@/content/menu";
 import { site } from "@/content/site";
 import { LiveBadge, LiveNowLine } from "./LiveStatus";
 import { HeroEmblem } from "./HeroEmblem";
 import { StatusBadgePlaceholder } from "./StatusBadge";
-
-const dosaFrom = Math.min(
-  ...dosa.items.flatMap((i) => (i.price === undefined ? [] : [i.price])),
-);
-const meduVada = vada.items.find((i) => i.name === "Medu Vada");
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
@@ -38,8 +32,7 @@ export function Hero() {
             className="rise-only mt-6 max-w-[34rem] text-lg text-ink-soft md:text-xl"
           >
             A 100% vegetarian South Indian restaurant on Howell Road, next door
-            to the Sangam Temple. Dosa from {formatPrice(dosaFrom)}, four medu
-            vada for {formatPrice(meduVada?.price ?? 0)}.
+            to the Sangam Temple.
           </p>
 
           <div style={delay(260)} className="rise-in mt-4 min-h-7">
