@@ -4,8 +4,8 @@ import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { dosa, formatPrice, vada } from "@/content/menu";
 import { site } from "@/content/site";
-import { HeroArt } from "@/components/hero3d/HeroArt";
 import { LiveBadge, LiveNowLine } from "./LiveStatus";
+import { HeroEmblem } from "./HeroEmblem";
 import { StatusBadgePlaceholder } from "./StatusBadge";
 
 const dosaFrom = Math.min(
@@ -62,8 +62,7 @@ export function Hero() {
           style={delay(200)}
           className="rise-in mx-auto aspect-[3/4] w-full max-w-[300px] md:max-w-[440px]"
         >
-          {/* 3D chilli on capable devices, flat SVG chilli otherwise */}
-          <HeroArt />
+          <HeroEmblem />
         </ArchFrame>
       </Container>
     </section>

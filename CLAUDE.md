@@ -7,7 +7,6 @@ Read this whole file before writing code. `design/home-reference.html` is the ap
 ## Stack
 
 - Next.js (App Router) + TypeScript + Tailwind CSS
-- three, @react-three/fiber, @react-three/drei for the one 3D object
 - @vercel/analytics
 - Deployed on KaiTech's Vercel account at https://shakti.com.fj
 
@@ -72,13 +71,13 @@ Take every value from `design/home-reference.html`. The summary:
 - Backgrounds: page `#1d0d06`, alternate bands `#2a1209`, inside the hero arch `#2b140a`
 - Text: main `#efe6d4`, soft `#cdbfa6`, quiet `#b9ab92`
 - Gold: lines and buttons `#d1aa55`, gold text `#e8c877`, gold hover `#f3dc9f`
-- Logo colours, used only in the chilli: red `#d83a12`, leaf green `#3dae2b`
+- Logo colours, used only in the logo: red `#d83a12`, leaf green `#3dae2b`
 - Open badge green `#7ccf5f`, closed badge red `#e0674a`
 - Headings: Cormorant Garamond 500 (the hero "Vanakkam." is italic, 120px desktop). Body: Mulish 400/600/700, 16 to 20px. Load both with next/font.
 - Content width 1160px max, 24px side padding. Sections about 80px top and bottom.
 - Buttons: 4px radius. Primary = gold fill, dark text. Secondary = 1px gold outline, gold text.
 - **The arch frame** is the signature element. A 1px gold border, 6 to 10px padding, `border-radius: 999px 999px 4px 4px`. The image inside has `border-radius: 999px 999px 2px 2px` and `object-fit: cover`. Make it one `<ArchFrame>` component.
-- Arches are used for: the hero chilli, the stepped photo row, and the breakfast photo. **The storefront photo is never in an arch.** It runs full width, 600px tall, `object-position: center top` so the sign shows.
+- Arches are used for: the hero lotus, the stepped photo row, and the breakfast photo. **The storefront photo is never in an arch.** It runs full width, 600px tall, `object-position: center top` so the sign shows.
 - The stepped photo row has three arches that get smaller from left to right (flex 1.25 / 1.05 / 0.85, borders fading from full gold to 40% gold), bottom-aligned, with the text beside them. This copies the painted arches on Shakti's dining room wall. Do not turn it into an even row of three.
 
 ### Things that must not appear
@@ -108,7 +107,7 @@ Use this wording exactly.
    - The "now" line, when there is one
    - Buttons "Get directions" and "Call 905 5764"
 
-   Right column: the arch with the 3D chilli on the gold lotus.
+   Right column: the arch with the gold line-drawn lotus (the chilli was removed at the client's request).
 
 3. **Stepped arches:** interior photo, dosa spread, vada table. Text beside them, as two paragraphs (rewritten at the client's request): "Inside it's green booths, rattan lamps and timber walls. Painted arches run along the dining room wall, starting with a Kathakali dancer." and "Sit down for a dosa, or call 905 5764 and take it away. Card and M-PAiSA are fine, and there's parking nearby."
 4. **Breakfast band** (`#2a1209`): podi idli in an arch. Heading "Breakfast, 9 to 11". "Any morning thaali is $15 and comes with sambar and chutney." Then the three thaalis as plain rows, then the link "Full menu and prices".
@@ -137,19 +136,10 @@ The previous version had this and the client wants it back. Use Fiji time (`Paci
 - Render on the server for the first paint, then re-check on the client every 60 seconds
 - Unit tests: Monday 10:00 (closed, opens tomorrow). Tuesday 08:30 (opens at 9 today). Tuesday 10:00 (open, breakfast line). Friday 12:30 (special line). Thursday 12:30 (lunch line). Saturday 13:59 (open until 2). Sunday 14:00 (closed, opens Tuesday).
 
-## The 3D chilli
+## The hero lotus and the KaiTech easter egg
 
-- An R3F scene inside the hero arch: Shakti's red chilli with its green stalk, standing on a flat gold line-drawn lotus
-- Start from the geometry in `design/chilli-emblem-threejs-reference.js`. Make the chilli properly round, not a flat cut-out, with glossy red skin, one warm key light and soft reflections from three's built-in RoomEnvironment (without it the far side goes black and looks fake). The green cap hugs the shoulder; the leaf grows from the stalk.
-- Movement: a slow sway left and right (about 6 seconds a cycle). It turns with scroll position while the hero is on screen. On desktop it leans slightly toward the pointer. Nothing else on the chilli moves.
-- No glow, bloom, particles or background effects
-- Load it with `next/dynamic` and `ssr: false` after the page is idle. Use `frameloop="demand"` when it is off screen. Cap `dpr` at 1.75.
-- Show the flat SVG chilli instead (from the reference HTML) when:
-  - `prefers-reduced-motion` is on
-  - save-data is on
-  - `deviceMemory` is under 4
-  - WebGL is missing
-- Budget: the 3D chunk stays under 250 KB gzipped, and the page reaches LCP under 2.5 s on a mid-range Android over 4G
+- The chilli (3D and flat) was removed at the client's request. The hero arch holds only the gold line-drawn lotus (`components/home/HeroEmblem.tsx`), static, like the lotuses on Shakti's glass. Do not put a chilli, 3D scene or any interactive feature back in the hero.
+- KaiTech's easter egg (`components/KaitechEgg.tsx`): typing "kaitech" anywhere, or tapping the hero lotus seven times, redraws the lotus once and opens a small gold-bordered card with the "Website by KaiTech" credit and a link to https://kaitechfj.com. Escape or Close dismisses it. Nothing on the page points to it; a console note tells developers. Tracked as the `kaitech_egg` analytics event. The redraw is skipped with reduced motion.
 
 ## Images (`public/images`)
 
@@ -194,9 +184,9 @@ Do one step per session. Run `npm run build` and lint after each one, fix errors
 
 1. Scaffold: Next.js, Tailwind tokens from the Look section, fonts, `ArchFrame`, `Button`, layout, header, footer, mobile bottom bar
 2. Content: `content/menu.ts`, `content/site.ts`, `lib/hours.ts` and its tests
-3. Home page, matching `design/home-reference.html`, with the flat SVG chilli in the hero
+3. Home page, matching `design/home-reference.html`, with the lotus in the hero
 4. `/menu`, `/about`, `/groups`, `/contact`
-5. The R3F chilli and its fallbacks
+5. (Was the R3F chilli; removed at the client's request. Replaced by the KaiTech easter egg.)
 6. Walk-in features: JSON-LD, metadata, analytics events, reviews line, sitemap
 7. Pre-launch check:
    - Lighthouse mobile: Performance 90+, Accessibility 95+, SEO 100, CLS under 0.05
