@@ -3,36 +3,42 @@ import { site } from "@/content/site";
 import { Container } from "./Container";
 import { SocialLinks } from "./SocialLinks";
 
+const quietLink = "text-ink-soft hover:text-gold-hover";
+
 export function Footer() {
   const { address, phone, credit } = site;
 
   return (
     <footer className="border-t border-gold/25 py-10 text-[0.95rem] text-ink-quiet print:hidden">
-      <Container className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-col gap-2">
-          <p>
-            {site.name}, {address.street}, {address.suburb}.{" "}
+      <Container className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-4">
+          {/* One line on desktop; name, address and phone on their own lines on phones */}
+          <p className="leading-relaxed">
+            <span className="block md:inline">{site.name}</span>
+            <span className="hidden md:inline">, </span>
+            <span className="block md:inline">
+              {address.street}, {address.suburb}
+            </span>
+            <span className="hidden md:inline">. </span>
             <a
               href={phone.tel}
-              className="whitespace-nowrap text-ink-soft underline decoration-gold/50 underline-offset-4 hover:text-gold-hover"
+              className="block whitespace-nowrap text-gold-text hover:text-gold-hover md:inline"
             >
               {phone.display}
             </a>
           </p>
-          <SocialLinks />
+          <SocialLinks linkClassName={quietLink} />
         </div>
-        <p className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Link
-            href="/privacy"
-            className="text-ink-soft underline-offset-4 hover:text-gold-hover hover:underline"
-          >
+
+        <p className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-gold/15 pt-5 md:border-0 md:pt-0">
+          <Link href="/privacy" className={quietLink}>
             Privacy
           </Link>
           <a
             href={credit.url}
             target="_blank"
             rel="noopener"
-            className="text-gold-text underline-offset-4 hover:text-gold-hover hover:underline"
+            className="text-gold-text hover:text-gold-hover"
           >
             {credit.label}
           </a>

@@ -38,6 +38,9 @@ const mulish = Mulish({
 });
 
 export const metadata: Metadata = {
+  // Stop iOS Safari turning the address into a Maps link with its own
+  // dotted underline. Phone numbers are already real tel: links.
+  formatDetection: { address: false, telephone: false, email: false },
   metadataBase: new URL(site.url),
   title: {
     default: "Shakti Veg. Restaurant · South Indian in Samabula, Suva",
