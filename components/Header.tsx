@@ -8,15 +8,12 @@ import { NavLinks } from "./NavLinks";
 export function Header() {
   return (
     <header className="border-b border-gold/25 bg-page print:hidden">
-      <Container className="flex flex-wrap items-center justify-between gap-x-8 py-3">
+      <Container className="flex items-center justify-between gap-x-6 py-3 md:gap-x-8">
         <Link href="/" aria-label={`${site.name}, home`} className="py-1">
-          <Logo tagline className="h-10 md:h-12" />
+          <Logo tagline className="h-9 md:h-12" />
         </Link>
 
-        <nav
-          aria-label="Main"
-          className="order-last w-full md:order-none md:ml-auto md:w-auto"
-        >
+        <nav aria-label="Main" className="md:ml-auto">
           <NavLinks />
         </nav>
 

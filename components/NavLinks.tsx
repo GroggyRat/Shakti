@@ -8,7 +8,7 @@ export function NavLinks() {
   const pathname = usePathname();
 
   return (
-    <ul className="flex items-center gap-5 md:gap-7">
+    <ul className="flex items-center gap-4 sm:gap-5 md:gap-7">
       {nav.map((item) => {
         const current = pathname === item.href;
         return (

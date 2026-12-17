@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { openGraphFor } from "@/lib/seo";
 import { MenuView } from "@/components/analytics/MenuView";
 import { Container } from "@/components/Container";
+import { MenuNav } from "@/components/MenuNav";
 import { MenuRow } from "@/components/MenuRow";
 import {
   categories,
@@ -43,7 +44,7 @@ export default function MenuPage() {
   return (
     <>
       <MenuView />
-      <Container className="pt-12 md:pt-16 print:pt-0">
+      <Container className="pt-10 md:pt-16 print:pt-0">
         <h1 className="text-[3.5rem] md:text-[4.5rem] print:text-[2.25rem]">
           Menu
         </h1>
@@ -64,18 +65,7 @@ export default function MenuPage() {
         className="sticky top-0 z-30 mt-8 border-y border-gold/25 bg-page print:hidden"
       >
         <Container>
-          <ul className="-mx-6 flex [scrollbar-width:none] gap-1 overflow-x-auto px-6">
-            {links.map((c) => (
-              <li key={c.id} className="shrink-0">
-                <a
-                  href={`#${c.id}`}
-                  className="inline-flex min-h-12 items-center px-2.5 text-[0.95rem] font-semibold whitespace-nowrap text-ink-soft hover:text-gold-hover"
-                >
-                  {c.name}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <MenuNav links={links} />
         </Container>
       </nav>
 
@@ -88,7 +78,7 @@ export default function MenuPage() {
           <section
             id={SPECIALS_ID}
             aria-labelledby={`${SPECIALS_ID}-h`}
-            className="scroll-mt-16 break-inside-avoid print:mb-3.5"
+            className="scroll-mt-20 break-inside-avoid print:mb-3.5"
           >
             <CategoryHeading
               id={`${SPECIALS_ID}-h`}
@@ -117,7 +107,7 @@ function CategoryBlock({ category: c }: { category: Category }) {
     <section
       id={c.id}
       aria-labelledby={`${c.id}-h`}
-      className="scroll-mt-16 break-inside-avoid print:mb-3.5"
+      className="scroll-mt-20 break-inside-avoid print:mb-3.5"
     >
       <CategoryHeading
         id={`${c.id}-h`}
