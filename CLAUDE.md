@@ -13,7 +13,7 @@ Read this whole file before writing code. `design/home-reference.html` is the ap
 
 ## Pages
 
-`/` home, `/menu`, `/about`, `/groups` (groups and catering), `/contact`. Every page uses the same header, footer and look as the home reference.
+`/` home, `/menu`, `/groups` (groups and catering), `/contact`. (`/about` was dropped at the client's request until the owner's story arrives; it redirects to `/contact`, which carries the room photo and the inside details.) Every page uses the same header, footer and look as the home reference.
 
 ## Business facts
 
@@ -184,9 +184,8 @@ Never caption or describe a stand-in photo as Shakti's food. Keep `approved` fla
 ## Other pages
 
 - `/menu`: every category from `menu.ts`, with serving times. Prices right-aligned in tabular figures. Sticky category links. No photos above the fold, no 3D. Prints cleanly on A4.
-- `/about`: the room (interior photo in an arch), the painted arches, eat in or take away, payment. No invented history. Leave a TODO for the owner's story.
 - `/groups`: the pre-order rice dishes at $20 each, catering, and one large "Call 905 5764 to pre-order" button. No form.
-- `/contact`: the Find us block, the full hours, the phone number and the directions button.
+- `/contact`: the live open/closed badge, the phone number as the heading, the storefront photo at no more than its own width (never full width, never in an arch), address and Plus Code, the full hours, and "Inside": the interior photo in an arch, the booths and painted arches, eat in or take away, payment. Owner's story TODO: bring back `/about` when it arrives.
 
 ## Build order
 
