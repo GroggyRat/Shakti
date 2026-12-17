@@ -47,28 +47,6 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2>Visit counts</h2>
-            <p>
-              Shakti uses Vercel Web Analytics to count visits: which pages are
-              opened, roughly where from (country), the kind of device and
-              browser, and the site that sent you here. It also counts taps on
-              &ldquo;Get directions&rdquo; and &ldquo;Call&rdquo;, and visits to
-              the menu. It works without cookies and doesn&apos;t identify you,
-              and Shakti can&apos;t see who you are from it.
-            </p>
-          </section>
-
-          <section>
-            <h2>Hosting</h2>
-            <p>
-              The site runs on Vercel. Like any web host, Vercel handles your IP
-              address and browser details to deliver the pages and keep the site
-              secure. Fonts and photos come from this site itself, not from
-              other services.
-            </p>
-          </section>
-
-          <section>
             <h2>Links to other services</h2>
             <p>
               &ldquo;Get directions&rdquo; opens Google Maps, and the call
