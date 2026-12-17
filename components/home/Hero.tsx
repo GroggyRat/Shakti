@@ -3,9 +3,8 @@ import { ArchFrame } from "@/components/ArchFrame";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { site } from "@/content/site";
-import { LiveBadge, LiveNowLine } from "./LiveStatus";
+import { LiveEmblem, LiveNowLine } from "./LiveStatus";
 import { HeroEmblem } from "./HeroEmblem";
-import { StatusBadgePlaceholder } from "./StatusBadge";
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
@@ -14,16 +13,7 @@ export function Hero() {
     <section data-track-place="hero" className="py-12 md:py-20">
       <Container className="grid items-center gap-12 md:grid-cols-[1.08fr_0.92fr] md:gap-16">
         <div>
-          <div className="rise-in">
-            <Suspense fallback={<StatusBadgePlaceholder />}>
-              <LiveBadge />
-            </Suspense>
-          </div>
-
-          <h1
-            style={delay(90)}
-            className="rise-in mt-6 font-display-italic text-[4.5rem] leading-[0.95] italic sm:text-[6rem] lg:text-[7.5rem]"
-          >
+          <h1 className="rise-in font-display-italic text-[4.5rem] leading-[0.95] italic sm:text-[6rem] lg:text-[7.5rem]">
             Vanakkam.
           </h1>
 
@@ -55,7 +45,9 @@ export function Hero() {
           style={delay(200)}
           className="rise-in mx-auto aspect-[3/4] w-full max-w-[300px] md:max-w-[440px]"
         >
-          <HeroEmblem />
+          <Suspense fallback={<HeroEmblem sign={null} />}>
+            <LiveEmblem />
+          </Suspense>
         </ArchFrame>
       </Container>
     </section>

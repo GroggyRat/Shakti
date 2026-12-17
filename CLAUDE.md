@@ -101,13 +101,12 @@ Use this wording exactly.
 
 1. **Header:** logo (left). Links: Menu, About, Groups, Contact. Gold button "Get directions".
 2. **Hero:** left column:
-   - The open/closed badge (see the next section)
    - "Vanakkam."
    - "A 100% vegetarian South Indian restaurant on Howell Road, next door to the Sangam Temple." (changed at the client's request: "100% vegetarian" must sit under the hero heading, and the dosa and vada prices were removed)
    - The "now" line, when there is one
    - Buttons "Get directions" and "Call 905 5764"
 
-   Right column: the arch with the gold line-drawn lotus (the chilli was removed at the client's request).
+   Right column: the arch with the gold line-drawn lotus (the chilli was removed at the client's request). The lotus carries the open/closed state (client's choice, replacing the badge line in the hero): lit full gold with "Open till 5" in gold Cormorant italic and "Friday, 9 AM to 5 PM" under it while open; dimmed to 30% with "Closed" and "Back tomorrow at 9 AM" (or "Back at 9 AM today", "Back Tuesday at 9 AM") while closed.
 
 3. **Stepped arches:** interior photo, dosa spread, vada table. Text beside them, as two paragraphs (rewritten at the client's request): "Inside it's green booths, rattan lamps and timber walls. Painted arches run along the dining room wall, starting with a Kathakali dancer." and "Sit down for a dosa, or call 905 5764 and take it away. Card and M-PAiSA are fine, and there's parking nearby."
 4. **Breakfast band** (`#2a1209`): podi idli in an arch. Heading "Breakfast, 9 to 11". "Any morning thaali is $15 and comes with sambar and chutney." Then the three thaalis as plain rows, then the link "Full menu and prices".
@@ -126,7 +125,7 @@ The previous version had this and the client wants it back. Use Fiji time (`Paci
 - Badge text, exactly:
   - Open: "Open now, until 5 PM" (or "until 2 PM" on weekends)
   - Before 9 on an open day: "Closed now, opens at 9 AM today"
-  - Style (client's request: no pill, no dot, nothing that looks like a status widget): one line in Cormorant italic like "Vanakkam.", with "Open now" in green or "Closed now" in red and the rest in the soft text colour
+  - Style (client's request: no pill, no dot, nothing that looks like a status widget): one line in Cormorant italic like "Vanakkam.", with "Open now" in green or "Closed now" in red and the rest in the soft text colour. The badge is now used only on `/contact`; the home hero shows the state through the lotus sign (`getStatus().sign`)
   - Otherwise: "Closed now, opens tomorrow at 9 AM", or "Closed now, opens Tuesday at 9 AM" when the next open day is not tomorrow
 - "Now" line, shown only while open:
   - Before 11:00: "Breakfast thaalis are on until 11."

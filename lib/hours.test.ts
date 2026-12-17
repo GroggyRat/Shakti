@@ -43,6 +43,7 @@ describe("the brief's cases", () => {
     const s = statusAt(15, 8, 30);
     expect(s.open).toBe(false);
     expect(s.badge).toBe("Closed now, opens at 9 AM today");
+    expect(s.sign).toEqual({ title: "Closed", detail: "Back at 9 AM today" });
     expect(s.nowLine).toBeNull();
   });
 
@@ -71,6 +72,10 @@ describe("the brief's cases", () => {
     const s = statusAt(19, 13, 59);
     expect(s.open).toBe(true);
     expect(s.badge).toBe("Open now, until 2 PM");
+    expect(s.sign).toEqual({
+      title: "Open till 2",
+      detail: "Saturday, 9 AM to 2 PM",
+    });
     expect(s.nowLine).toBe(
       "Today's special: poori and potato korma, $15, until 2.",
     );
@@ -80,6 +85,7 @@ describe("the brief's cases", () => {
     const s = statusAt(20, 14);
     expect(s.open).toBe(false);
     expect(s.badge).toBe("Closed now, opens Tuesday at 9 AM");
+    expect(s.sign).toEqual({ title: "Closed", detail: "Back Tuesday at 9 AM" });
     expect(s.nowLine).toBeNull();
   });
 });

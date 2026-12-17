@@ -16,6 +16,8 @@ export type Status = {
   open: boolean;
   /** Text for the open/closed badge. */
   badge: string;
+  /** The sign under the lotus in the hero arch. */
+  sign: { title: string; detail: string };
   /** The "now" line under the hero text, or null for none. */
   nowLine: string | null;
   weekday: Weekday;
@@ -114,6 +116,34 @@ function badgeText(now: FijiNow): string {
   return "Closed now";
 }
 
+function signText(now: FijiNow): Status["sign"] {
+  const today = weeklyHours[now.weekday];
+
+  if (today && now.minutes >= today.open && now.minutes < today.close) {
+    return {
+      title: `Open till ${shortHour(today.close)}`,
+      detail: `${DAY_NAMES[now.weekday]}, ${formatTime(today.open)} to ${formatTime(today.close)}`,
+    };
+  }
+  if (today && now.minutes < today.open) {
+    return {
+      title: "Closed",
+      detail: `Back at ${formatTime(today.open)} today`,
+    };
+  }
+  for (let offset = 1; offset <= 7; offset++) {
+    const day = nextDay(now.weekday, offset);
+    const hours = weeklyHours[day];
+    if (!hours) continue;
+    const when = offset === 1 ? "tomorrow" : DAY_NAMES[day];
+    return {
+      title: "Closed",
+      detail: `Back ${when} at ${formatTime(hours.open)}`,
+    };
+  }
+  return { title: "Closed", detail: "" };
+}
+
 function nowLineText(now: FijiNow): string | null {
   if (!isOpenNow(now)) return null;
   const { weekday, minutes } = now;
@@ -155,6 +185,7 @@ export function getStatus(now: FijiNow): Status {
   return {
     open: isOpenNow(now),
     badge: badgeText(now),
+    sign: signText(now),
     nowLine: nowLineText(now),
     weekday: now.weekday,
   };
