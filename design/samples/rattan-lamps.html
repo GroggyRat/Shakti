@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample: rattan lamps</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Mulish:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --page: #1d0d06;
+        --ink: #efe6d4;
+        --soft: #cdbfa6;
+        --quiet: #b9ab92;
+        --gold: #d1aa55;
+        --gold-text: #e8c877;
+        --open: #7ccf5f;
+        --closed: #e0674a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--page);
+        color: var(--ink);
+        font-family: Mulish, system-ui, sans-serif;
+        display: grid;
+        place-items: center;
+        padding: 32px 20px;
+      }
+      .wrap {
+        width: min(420px, 100%);
+      }
+      .note {
+        color: var(--quiet);
+        font-size: 14px;
+        margin: 0 0 18px;
+      }
+      .arch {
+        border: 1px solid var(--gold);
+        border-radius: 999px 999px 4px 4px;
+        padding: 8px;
+        aspect-ratio: 3/4;
+      }
+      .arch-in {
+        width: 100%;
+        height: 100%;
+        border-radius: 999px 999px 2px 2px;
+        overflow: hidden;
+        background: #120804;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        user-select: none;
+      }
+      .lamp {
+        cursor: grab;
+      }
+      .cone {
+        transition: opacity 0.5s;
+      }
+      .room-lit {
+        transition: opacity 0.6s;
+      }
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 20px 0 6px;
+        font-weight: 600;
+        min-height: 24px;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+      .is-open .status {
+        color: var(--open);
+      }
+      .is-open .dot {
+        background: var(--open);
+      }
+      .is-closed .status {
+        color: var(--closed);
+      }
+      .is-closed .dot {
+        background: var(--closed);
+      }
+      .hint {
+        color: var(--soft);
+        font-size: 15px;
+        margin: 0;
+      }
+      .preview {
+        margin-top: 22px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        color: var(--quiet);
+        align-items: center;
+      }
+      .preview button {
+        font: inherit;
+        color: var(--gold-text);
+        background: none;
+        border: 1px solid var(--gold);
+        border-radius: 4px;
+        padding: 6px 12px;
+        cursor: pointer;
+      }
+      .preview button[aria-pressed="true"] {
+        background: var(--gold);
+        color: var(--page);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap" id="root">
+      <p class="note">
+        Idea 2 of 4. Shakti's rattan pendant lamps, over the booths.
+      </p>
+      <div class="arch">
+        <div class="arch-in">
+          <svg
+            id="s"
+            viewBox="0 0 300 400"
+            aria-label="The dining room in the dark. Pull a lamp's cord to light it."
+          >
+            <defs>
+              <clipPath id="lit"></clipPath>
+            </defs>
+
+            <!-- the room, dark: faint outlines only -->
+            <g id="room-dark" opacity=".35"></g>
+            <!-- the same room in colour, shown only under lit lamps -->
+            <g clip-path="url(#lit)"><g id="room-lit"></g></g>
+            <!-- flat light cones (no blur) -->
+            <g id="cones"></g>
+            <!-- lamps and cords on top -->
+            <g id="lamps"></g>
+          </svg>
+        </div>
+      </div>
+      <p class="status"><span class="dot"></span><span id="status"></span></p>
+      <p class="hint">
+        Pull a lamp down by its cord and let go to switch it on or off.
+      </p>
+      <div class="preview">
+        Preview:
+        <button data-mode="live" aria-pressed="true">Live</button>
+        <button data-mode="open" aria-pressed="false">Open</button>
+        <button data-mode="closed" aria-pressed="false">Closed</button>
+      </div>
+    </div>
+    <script>
+      const NS = "http://www.w3.org/2000/svg";
+      // The room, drawn once and used twice: dark outlines, and lit colour
+      function room(lit) {
+        const wood = lit ? "#7a4a2a" : "none",
+          line = lit ? "#a86f3f" : "#d1aa55";
+        const green = lit ? "#2f6b48" : "none",
+          greenLine = lit ? "#24543a" : "#d1aa55";
+        let s = "";
+        // timber wall slats
+        s += `<rect x="0" y="0" width="300" height="300" fill="${lit ? "#5a3219" : "none"}"/>`;
+        for (let x = 10; x < 300; x += 22)
+          s += `<line x1="${x}" y1="0" x2="${x}" y2="300" stroke="${line}" stroke-width=".8"/>`;
+        // painted arches on the wall, the first a Kathakali figure (green face, red crown)
+        const arches = [
+          [52, "#d83a12", "#2f6b48"],
+          [150, "#c99a52", "#7a2f1d"],
+          [248, "#3a5a8a", "#c99a52"],
+        ];
+        for (const [cx, a, b] of arches) {
+          s += `<path d="M${cx - 34} 230 V140 A34 34 0 0 1 ${cx + 34} 140 V230 Z" fill="${lit ? "#1b0f08" : "none"}" stroke="${lit ? "#d1aa55" : line}" stroke-width="1"/>`;
+          if (lit)
+            s += `<circle cx="${cx}" cy="150" r="16" fill="${a}"/><ellipse cx="${cx}" cy="178" rx="13" ry="16" fill="${b}"/><path d="M${cx - 20} 230 Q${cx} 196 ${cx + 20} 230 Z" fill="${a}" opacity=".85"/>`;
+        }
+        // green booths and tables
+        s += `<rect x="0" y="300" width="300" height="100" fill="${lit ? "#3b2414" : "none"}"/>`;
+        for (const x of [10, 160]) {
+          s += `<rect x="${x}" y="262" width="130" height="40" rx="4" fill="${green}" stroke="${greenLine}"/>`;
+          s += `<rect x="${x}" y="302" width="130" height="18" fill="${green}" stroke="${greenLine}"/>`;
+          s += `<rect x="${x + 25}" y="316" width="80" height="10" fill="${wood}" stroke="${line}"/>`;
+          s += `<line x1="${x + 65}" y1="326" x2="${x + 65}" y2="380" stroke="${line}" stroke-width="2"/>`;
+        }
+        s += `<line x1="0" y1="380" x2="300" y2="380" stroke="${line}" stroke-width=".8"/>`;
+        return s;
+      }
+      document.getElementById("room-dark").innerHTML = room(false);
+      document.getElementById("room-lit").innerHTML = room(true);
+
+      // Three lamps hanging from the top of the arch
+      const lamps = [
+        { x: 75, len: 120 },
+        { x: 150, len: 100 },
+        { x: 225, len: 120 },
+      ].map((l) => ({ ...l, on: false, pull: 0, vel: 0, dragging: false }));
+      const lampsG = document.getElementById("lamps"),
+        conesG = document.getElementById("cones"),
+        litG = document.getElementById("lit");
+      lamps.forEach((l, i) => {
+        const g = document.createElementNS(NS, "g");
+        g.setAttribute("class", "lamp");
+        g.dataset.i = i;
+        lampsG.appendChild(g);
+        l.g = g;
+        const cone = document.createElementNS(NS, "path");
+        cone.setAttribute("class", "cone");
+        conesG.appendChild(cone);
+        l.cone = cone;
+        const clip = document.createElementNS(NS, "path");
+        litG.appendChild(clip);
+        l.clip = clip;
+      });
+      function lampShape(l) {
+        const y = l.len + l.pull;
+        // a rattan dome: outline plus woven lines
+        let weave = "";
+        for (let k = -3; k <= 3; k++)
+          weave += `<path d="M${l.x + k * 6} ${y - 18} Q${l.x + k * 9} ${y - 6} ${l.x + k * 11} ${y}" stroke="#8a6a3a" stroke-width=".8" fill="none"/>`;
+        return `<line x1="${l.x}" y1="0" x2="${l.x}" y2="${y - 20}" stroke="#d1aa55" stroke-width="1"/>
+    <path d="M${l.x - 24} ${y} Q${l.x - 22} ${y - 24} ${l.x} ${y - 22} Q${l.x + 22} ${y - 24} ${l.x + 24} ${y} Z" fill="${l.on ? "#e3b766" : "#3a2414"}" stroke="#d1aa55"/>
+    ${weave}
+    <rect x="${l.x - 18}" y="${y - 30}" width="36" height="40" fill="transparent"/>`;
+      }
+      function coneD(l) {
+        const y = l.len + l.pull;
+        return `M${l.x - 20} ${y} L${l.x - 70} 400 L${l.x + 70} 400 L${l.x + 20} ${y} Z`;
+      }
+
+      // Open or closed, Fiji time
+      function fijiNow() {
+        const p = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Pacific/Fiji",
+          weekday: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: "h23",
+        }).formatToParts(new Date());
+        const g = (t) => p.find((x) => x.type === t).value;
+        return {
+          weekday: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(
+            g("weekday"),
+          ),
+          minutes: +g("hour") * 60 + +g("minute"),
+        };
+      }
+      const hrs = {
+        0: [540, 840],
+        1: null,
+        2: [540, 1020],
+        3: [540, 1020],
+        4: [540, 1020],
+        5: [540, 1020],
+        6: [540, 840],
+      };
+      const dayN = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+      function liveStatus() {
+        const { weekday, minutes } = fijiNow(),
+          h = hrs[weekday];
+        if (h && minutes >= h[0] && minutes < h[1])
+          return [true, `Open now, until ${h[1] === 1020 ? 5 : 2} PM`];
+        if (h && minutes < h[0])
+          return [false, "Closed now, opens at 9 AM today"];
+        let d = (weekday + 1) % 7;
+        while (!hrs[d]) d = (d + 1) % 7;
+        return [
+          false,
+          d === (weekday + 1) % 7
+            ? "Closed now, opens tomorrow at 9 AM"
+            : `Closed now, opens ${dayN[d]} at 9 AM`,
+        ];
+      }
+      let mode = "live",
+        open = false,
+        statusText = "";
+      const root = document.getElementById("root");
+      function setStatus(msg) {
+        [open, statusText] =
+          mode === "open"
+            ? [true, "Open now, until 5 PM"]
+            : mode === "closed"
+              ? [false, "Closed now, opens tomorrow at 9 AM"]
+              : liveStatus();
+        root.classList.toggle("is-open", open);
+        root.classList.toggle("is-closed", !open);
+        document.getElementById("status").textContent =
+          msg || (open ? statusText + ". Pull a lamp." : statusText);
+      }
+      document.querySelectorAll(".preview button").forEach((b) =>
+        b.addEventListener("click", () => {
+          mode = b.dataset.mode;
+          document
+            .querySelectorAll(".preview button")
+            .forEach((x) => x.setAttribute("aria-pressed", x === b));
+          if (mode === "closed") lamps.forEach((l) => (l.on = false));
+          setStatus();
+        }),
+      );
+      setStatus();
+
+      // Pull by the cord: drag down, let go to toggle
+      const svg = document.getElementById("s");
+      let active = null,
+        startY = 0;
+      const svgY = (e) => {
+        const r = svg.getBoundingClientRect();
+        return ((e.clientY - r.top) / r.height) * 400;
+      };
+      svg.addEventListener("pointerdown", (e) => {
+        const g = e.target.closest(".lamp");
+        if (!g) return;
+        active = lamps[+g.dataset.i];
+        active.dragging = true;
+        startY = svgY(e);
+        svg.setPointerCapture(e.pointerId);
+      });
+      svg.addEventListener("pointermove", (e) => {
+        if (active) active.pull = Math.max(0, Math.min(40, svgY(e) - startY));
+      });
+      const release = () => {
+        if (!active) return;
+        if (active.pull > 12) {
+          if (open) active.on = !active.on;
+          else setStatus(statusText + ". The lamps go on at opening time.");
+        }
+        active.dragging = false;
+        active = null;
+      };
+      svg.addEventListener("pointerup", release);
+      svg.addEventListener("pointercancel", release);
+
+      let last = performance.now();
+      function frame(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        for (const l of lamps) {
+          if (!l.dragging) {
+            l.vel += (-l.pull * 140 - l.vel * 10) * dt;
+            l.pull = Math.max(-6, l.pull + l.vel * dt);
+          }
+          l.g.innerHTML = lampShape(l);
+          l.cone.setAttribute("d", coneD(l));
+          l.cone.setAttribute("fill", "rgba(243,220,159,.10)");
+          l.cone.style.opacity = l.on ? 1 : 0;
+          l.clip.setAttribute("d", l.on ? coneD(l) : "M0 0");
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+      setInterval(setStatus, 60000);
+    </script>
+  </body>
+</html>

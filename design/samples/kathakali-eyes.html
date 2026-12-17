@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample: Kathakali eyes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Mulish:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --page: #1d0d06;
+        --arch: #2b140a;
+        --ink: #efe6d4;
+        --soft: #cdbfa6;
+        --quiet: #b9ab92;
+        --gold: #d1aa55;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--page);
+        color: var(--ink);
+        font-family: Mulish, system-ui, sans-serif;
+        display: grid;
+        place-items: center;
+        padding: 32px 20px;
+      }
+      .wrap {
+        width: min(420px, 100%);
+      }
+      .note {
+        color: var(--quiet);
+        font-size: 14px;
+        margin: 0 0 18px;
+      }
+      .arch {
+        border: 1px solid var(--gold);
+        border-radius: 999px 999px 4px 4px;
+        padding: 8px;
+        aspect-ratio: 3/4;
+      }
+      .arch-in {
+        width: 100%;
+        height: 100%;
+        border-radius: 999px 999px 2px 2px;
+        overflow: hidden;
+        background: var(--arch);
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      .g {
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 1.2;
+      }
+      .hint {
+        color: var(--soft);
+        font-size: 15px;
+        margin: 20px 0 0;
+      }
+      #face {
+        transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+        transform-origin: 150px 215px;
+      }
+      .wide #brows {
+        transform: translateY(-5px);
+      }
+      #brows {
+        transition: transform 0.3s;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <p class="note">
+        Idea 1 of 4. The first painted arch on Shakti's wall is a Kathakali
+        dancer.
+      </p>
+      <div class="arch">
+        <div class="arch-in">
+          <svg
+            id="s"
+            viewBox="0 0 300 400"
+            aria-label="Line drawing of a Kathakali face whose eyes follow you"
+          >
+            <!-- crown (kireedam): a large disc behind the head -->
+            <g>
+              <circle class="g" cx="150" cy="150" r="104" />
+              <circle
+                class="g"
+                cx="150"
+                cy="150"
+                r="92"
+                stroke-dasharray="2 5"
+              />
+              <circle class="g" cx="150" cy="150" r="80" />
+              <g id="rays"></g>
+            </g>
+            <g id="face">
+              <!-- ear ornaments -->
+              <circle cx="80" cy="222" r="11" fill="#2b140a" stroke="#d1aa55" />
+              <circle
+                cx="220"
+                cy="222"
+                r="11"
+                fill="#2b140a"
+                stroke="#d1aa55"
+              />
+              <!-- chutti: the white ridge framing the jaw -->
+              <path
+                d="M86 190 C80 270 120 320 150 322 C180 320 220 270 214 190"
+                fill="none"
+                stroke="#efe6d4"
+                stroke-width="9"
+                stroke-dasharray="3 3"
+              />
+              <!-- green face (pacha) -->
+              <ellipse cx="150" cy="222" rx="60" ry="80" fill="#2f6b48" />
+              <!-- headband -->
+              <path
+                d="M88 168 Q150 140 212 168"
+                fill="none"
+                stroke="#d1aa55"
+                stroke-width="7"
+              />
+              <path
+                d="M88 168 Q150 140 212 168"
+                fill="none"
+                stroke="#2b140a"
+                stroke-width="1.5"
+                stroke-dasharray="1 5"
+              />
+              <!-- forehead mark -->
+              <path
+                d="M150 166 v22"
+                stroke="#e8c877"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <circle cx="150" cy="193" r="3" fill="#d83a12" />
+              <!-- brows -->
+              <g
+                id="brows"
+                fill="none"
+                stroke="#140904"
+                stroke-width="5"
+                stroke-linecap="round"
+              >
+                <path d="M100 196 Q122 182 140 192" />
+                <path d="M200 196 Q178 182 160 192" />
+              </g>
+              <!-- eyes: kohl outline with a wing; whites tinted red as in Kathakali -->
+              <g id="eyeL">
+                <path
+                  d="M100 210 Q120 196 141 210 Q120 222 100 210 Z"
+                  fill="#f0d6c4"
+                  stroke="#140904"
+                  stroke-width="3"
+                />
+                <path
+                  d="M100 210 l-10 -4"
+                  stroke="#140904"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <clipPath id="cl">
+                  <path d="M100 210 Q120 196 141 210 Q120 222 100 210 Z" />
+                </clipPath>
+                <g clip-path="url(#cl)">
+                  <circle id="irisL" cx="120" cy="210" r="6.5" fill="#140904" />
+                </g>
+              </g>
+              <g id="eyeR">
+                <path
+                  d="M200 210 Q180 196 159 210 Q180 222 200 210 Z"
+                  fill="#f0d6c4"
+                  stroke="#140904"
+                  stroke-width="3"
+                />
+                <path
+                  d="M200 210 l10 -4"
+                  stroke="#140904"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <clipPath id="cr">
+                  <path d="M200 210 Q180 196 159 210 Q180 222 200 210 Z" />
+                </clipPath>
+                <g clip-path="url(#cr)">
+                  <circle id="irisR" cx="180" cy="210" r="6.5" fill="#140904" />
+                </g>
+              </g>
+              <!-- nose and red lips -->
+              <path
+                d="M150 214 Q146 236 150 244"
+                fill="none"
+                stroke="#1f4a32"
+                stroke-width="2"
+              />
+              <path
+                d="M128 266 Q150 256 172 266 Q150 282 128 266 Z"
+                fill="#d83a12"
+              />
+              <path
+                d="M128 266 Q150 268 172 266"
+                stroke="#8a2108"
+                stroke-width="1"
+              />
+            </g>
+            <!-- collar -->
+            <path class="g" d="M70 360 Q150 318 230 360" />
+            <path
+              class="g"
+              d="M58 380 Q150 336 242 380"
+              stroke-dasharray="2 4"
+            />
+          </svg>
+        </div>
+      </div>
+      <p class="hint">
+        Move the pointer, or a finger, around the page. The eyes follow. Tap and
+        they widen.
+      </p>
+    </div>
+    <script>
+      const NS = "http://www.w3.org/2000/svg";
+      const rays = document.getElementById("rays");
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2;
+        const l = document.createElementNS(NS, "line");
+        l.setAttribute("x1", 150 + Math.cos(a) * 80);
+        l.setAttribute("y1", 150 + Math.sin(a) * 80);
+        l.setAttribute("x2", 150 + Math.cos(a) * 92);
+        l.setAttribute("y2", 150 + Math.sin(a) * 92);
+        l.setAttribute("class", "g");
+        rays.appendChild(l);
+      }
+      const svg = document.getElementById("s");
+      const eyes = [
+        { el: document.getElementById("irisL"), cx: 120, cy: 210 },
+        { el: document.getElementById("irisR"), cx: 180, cy: 210 },
+      ];
+      let target = null,
+        idle = 0;
+      function toSvg(e) {
+        const r = svg.getBoundingClientRect();
+        return {
+          x: ((e.clientX - r.left) / r.width) * 300,
+          y: ((e.clientY - r.top) / r.height) * 400,
+        };
+      }
+      window.addEventListener("pointermove", (e) => {
+        target = toSvg(e);
+        idle = 0;
+      });
+      window.addEventListener("pointerdown", (e) => {
+        target = toSvg(e);
+        document.body.classList.add("wide");
+        setTimeout(() => document.body.classList.remove("wide"), 900);
+      });
+      let pos = eyes.map((e) => ({ x: e.cx, y: e.cy }));
+      let last = performance.now();
+      function frame(now) {
+        const dt = (now - last) / 1000;
+        last = now;
+        idle += dt;
+        eyes.forEach((eye, i) => {
+          let tx, ty;
+          if (target && idle < 4) {
+            const dx = target.x - eye.cx,
+              dy = target.y - eye.cy;
+            const d = Math.hypot(dx, dy) || 1,
+              k = Math.min(1, d / 120);
+            tx = eye.cx + (dx / d) * 11 * k;
+            ty = eye.cy + (dy / d) * 3.5 * k;
+          } else {
+            // At rest: the slow side-to-side eye exercise Kathakali dancers practise
+            const s = Math.sin(now / 900);
+            tx = eye.cx + s * 11;
+            ty = eye.cy;
+          }
+          pos[i].x += (tx - pos[i].x) * Math.min(1, dt * 10);
+          pos[i].y += (ty - pos[i].y) * Math.min(1, dt * 10);
+          eye.el.setAttribute("cx", pos[i].x);
+          eye.el.setAttribute("cy", pos[i].y);
+        });
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>

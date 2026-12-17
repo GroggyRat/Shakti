@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample: fill the morning thaali</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Mulish:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --page: #1d0d06;
+        --arch: #2b140a;
+        --ink: #efe6d4;
+        --soft: #cdbfa6;
+        --quiet: #b9ab92;
+        --gold: #d1aa55;
+        --gold-text: #e8c877;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--page);
+        color: var(--ink);
+        font-family: Mulish, system-ui, sans-serif;
+        display: grid;
+        place-items: center;
+        padding: 32px 20px;
+      }
+      .wrap {
+        width: min(420px, 100%);
+      }
+      .note {
+        color: var(--quiet);
+        font-size: 14px;
+        margin: 0 0 18px;
+      }
+      .arch {
+        border: 1px solid var(--gold);
+        border-radius: 999px 999px 4px 4px;
+        padding: 8px;
+        aspect-ratio: 3/4;
+      }
+      .arch-in {
+        width: 100%;
+        height: 100%;
+        border-radius: 999px 999px 2px 2px;
+        overflow: hidden;
+        background: var(--arch);
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .g {
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 1.2;
+      }
+      .food {
+        opacity: 0;
+        transform: translateY(-26px) scale(0.9);
+        transform-box: fill-box;
+        transform-origin: center;
+        transition:
+          opacity 0.45s,
+          transform 0.6s cubic-bezier(0.2, 0.8, 0.25, 1.2);
+      }
+      .food.in {
+        opacity: 1;
+        transform: none;
+      }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      .tabs button {
+        flex: 1;
+        font:
+          700 15px Mulish,
+          sans-serif;
+        color: var(--gold-text);
+        background: none;
+        border: 1px solid var(--gold);
+        border-radius: 4px;
+        padding: 10px 0;
+        cursor: pointer;
+      }
+      .tabs button[aria-pressed="true"] {
+        background: var(--gold);
+        color: var(--page);
+      }
+      .what {
+        margin: 14px 0 0;
+        color: var(--soft);
+        font-size: 16px;
+        min-height: 52px;
+      }
+      .what b {
+        color: var(--ink);
+      }
+      .price {
+        color: var(--gold-text);
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <p class="note">Idea 4 of 4. Breakfast, 9 to 11.</p>
+      <div class="arch">
+        <div class="arch-in">
+          <svg
+            viewBox="0 0 300 400"
+            aria-label="A thaali plate that fills with the chosen breakfast"
+          >
+            <!-- steel plate seen from above -->
+            <circle
+              cx="150"
+              cy="250"
+              r="118"
+              fill="#3a2a20"
+              stroke="#d1aa55"
+              stroke-width="1.2"
+            />
+            <circle cx="150" cy="250" r="104" class="g" opacity=".5" />
+            <!-- three small bowls (katori) along the top of the plate -->
+            <g id="bowls"></g>
+            <g id="foods"></g>
+            <!-- the cup for thaali 3 sits off the plate -->
+            <g id="cup"></g>
+          </svg>
+        </div>
+      </div>
+      <div class="tabs" role="group" aria-label="Choose a thaali">
+        <button data-t="1" aria-pressed="false">Thaali 1</button>
+        <button data-t="2" aria-pressed="false">Thaali 2</button>
+        <button data-t="3" aria-pressed="false">Thaali 3</button>
+      </div>
+      <p class="what" id="what">
+        Pick a thaali to fill the plate. Every morning thaali is
+        <span class="price">$15</span> and comes with sambar and chutney.
+      </p>
+    </div>
+    <script>
+      // What each thaali holds, as written in content/menu.ts
+      const thaalis = {
+        1: { text: "Pepper pongal, 1 medu vada", main: "pongal" },
+        2: { text: "Upma, 1 medu vada", main: "upma" },
+        3: {
+          text: "3 idli, 1 medu vada, 2 chutneys, masala tea or filter coffee",
+          main: "idli",
+        },
+      };
+      const bowl = (cx, cy, fill, extra = "") =>
+        `<circle cx="${cx}" cy="${cy}" r="27" fill="#2a1d15" stroke="#d1aa55"/><circle cx="${cx}" cy="${cy}" r="21" fill="${fill}"/>${extra}`;
+      const speckles = (cx, cy, r, color, n) =>
+        Array.from({ length: n }, (_, i) => {
+          const a = i * 2.4,
+            d = r * Math.sqrt((i + 0.5) / n);
+          return `<circle cx="${cx + Math.cos(a) * d}" cy="${cy + Math.sin(a) * d}" r="1.2" fill="${color}"/>`;
+        }).join("");
+
+      const parts = {
+        sambar: bowl(92, 196, "#b8602a", speckles(92, 196, 15, "#e8a33f", 9)),
+        chutney: bowl(
+          150,
+          180,
+          "#eee3c8",
+          `<circle cx="146" cy="176" r="3" fill="#3dae2b"/><circle cx="156" cy="184" r="2" fill="#3dae2b"/>`,
+        ),
+        chutney2: bowl(
+          208,
+          196,
+          "#c4402a",
+          speckles(208, 196, 14, "#8a2108", 7),
+        ),
+        vada: `<circle cx="205" cy="278" r="30" fill="#a5642a"/><circle cx="205" cy="278" r="30" fill="none" stroke="#7a451c" stroke-width="3"/><circle cx="205" cy="278" r="8" fill="#3a2a20"/>`,
+        pongal: `<ellipse cx="122" cy="276" rx="48" ry="40" fill="#efe1b8"/>${speckles(122, 276, 34, "#2a1a10", 24)}<path d="M100 262 q10 -4 18 2" stroke="#3dae2b" stroke-width="2" fill="none"/>`,
+        upma: `<ellipse cx="122" cy="276" rx="48" ry="40" fill="#e9cf7f"/>${speckles(122, 276, 34, "#c4402a", 10)}${speckles(118, 272, 30, "#3dae2b", 8)}`,
+        idli: [
+          [98, 262],
+          [140, 252],
+          [118, 302],
+        ]
+          .map(
+            ([x, y]) =>
+              `<ellipse cx="${x}" cy="${y}" rx="24" ry="21" fill="#f6f0e2"/><ellipse cx="${x}" cy="${y}" rx="24" ry="21" fill="none" stroke="#d9cdb4"/>`,
+          )
+          .join(""),
+        cup: `<path d="M236 345 l6 40 h24 l6 -40 z" fill="#e9d6b4" stroke="#d1aa55"/><ellipse cx="254" cy="345" rx="18" ry="5" fill="#e9d6b4" stroke="#d1aa55"/><ellipse cx="254" cy="345" rx="14" ry="3.5" fill="#7a4524"/>`,
+      };
+
+      const foods = document.getElementById("foods");
+      function fill(t) {
+        const th = thaalis[t];
+        const list = ["sambar", "chutney", th.main, "vada"];
+        if (t === "3") list.splice(2, 0, "chutney2");
+        foods.innerHTML =
+          list
+            .map((k) => `<g class="food" data-k="${k}">${parts[k]}</g>`)
+            .join("") + (t === "3" ? `<g class="food">${parts.cup}</g>` : "");
+        // Bowls first, then the main dish, then the vada
+        [...foods.children].forEach((el, i) =>
+          setTimeout(() => el.classList.add("in"), 80 + i * 170),
+        );
+        document.getElementById("what").innerHTML =
+          `<b>Thaali ${t}:</b> ${th.text}. With sambar and chutney. <span class="price">$15</span>, 9 to 11 AM.`;
+      }
+      // empty bowl outlines so the plate never looks bare
+      document.getElementById("bowls").innerHTML = [
+        [92, 196],
+        [150, 180],
+        [208, 196],
+      ]
+        .map(
+          ([x, y]) =>
+            `<circle cx="${x}" cy="${y}" r="27" class="g" opacity=".5"/>`,
+        )
+        .join("");
+      document.querySelectorAll(".tabs button").forEach((b) =>
+        b.addEventListener("click", () => {
+          document
+            .querySelectorAll(".tabs button")
+            .forEach((x) => x.setAttribute("aria-pressed", x === b));
+          fill(b.dataset.t);
+        }),
+      );
+    </script>
+  </body>
+</html>
