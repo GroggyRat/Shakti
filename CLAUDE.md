@@ -164,7 +164,7 @@ Never caption or describe a stand-in photo as Shakti's food. Keep `approved` fla
   - opening hours from `lib/hours.ts`
   - `hasMenu`: https://shakti.com.fj/menu
 - Titles: "Shakti Veg. Restaurant · South Indian in Samabula, Suva" on home; "<Page> · Shakti Veg. Restaurant, Suva" on the others. Write a plain 150-character description that names dosa, idli and the Sangam Temple.
-- Open Graph image (1200 × 630) made from the storefront photo
+- Open Graph image (1200 × 630): the client's logo on black (`public/images/og-logo.jpg`, client's request; it replaced the storefront crop)
 - Vercel Analytics custom events: `directions_click`, `call_click`, `menu_view`
 - Google reviews, only real ones:
   - `content/site.ts` holds `googleRating`, `googleReviewCount`, `ratingCheckedOn` and the Maps listing URL, typed in by hand

@@ -50,12 +50,12 @@ export function jsonLdString(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
-/** The 1200 × 630 share image, cropped from the storefront photo. */
+/** The 1200 × 630 share image: Shakti's logo on black. */
 export const shareImage = {
-  url: "/images/og-storefront.jpg",
+  url: "/images/og-logo.jpg",
   width: 1200,
   height: 630,
-  alt: "Shakti Veg. Restaurant's shop front on Howell Road, Samabula, with the Shakti sign and gold lotuses on the glass",
+  alt: "Shakti Veg. Restaurant logo",
 };
 
 /**
