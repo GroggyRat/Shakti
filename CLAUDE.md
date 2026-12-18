@@ -39,7 +39,7 @@ Morning thaali, 9 to 11 AM, $15 each, all with sambar and chutney:
 - Thaali 2: upma, 1 medu vada
 - Thaali 3: 3 idli, 1 medu vada, 2 chutneys, masala tea or filter coffee
 
-Dosa (all day): Plain $12 · Podi $15 · Ghee Roast / Cone $17 · Masala $17 · Butter $17 · Cheese $17 · Cheesy Masala $22 · Chocolate (price TODO)
+Dosa (all day): Plain $12 · Podi $15 · Ghee Roast / Cone $17 · Masala $17 · Butter $17 · Cheese $17 · Cheesy Masala $22 · Chocolate $17
 
 Vada and snacks (all day): Medu Vada 4 pcs $5 · Sambar Vada 3 pcs $5 · Rasam Vada 3 pcs $5 · Yogurt Vada 3 pcs $5 · Bhajia 4 pcs $2 · Bara 4 pcs $2
 
@@ -62,7 +62,7 @@ Specials, 11 AM to 2 PM:
 
 Pre-order for groups, $20 each, call to order: Lemon Rice · Tamarind Rice · Yogurt Rice · Pepper Rice · Tomato Rice · Sweet Pongal · Kesari. Minimum and notice: TODO.
 
-Drinks: Filter Coffee · Masala Tea · Buttermilk (prices TODO, show "Ask at the counter")
+Drinks: Filter Coffee $4 · Masala Tea $4 · Buttermilk $3
 
 ## Look
 
@@ -199,7 +199,6 @@ Do one step per session. Run `npm run build` and lint after each one, fix errors
 
 ## Still open (leave TODOs, don't guess)
 
-- Prices for chocolate dosa, filter coffee, masala tea and buttermilk
 - Group pre-order minimum and notice
 - Public holiday hours
 - Owner or chef story for `/about`

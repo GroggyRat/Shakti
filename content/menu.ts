@@ -35,8 +35,6 @@ export type Special = Item & {
   inSentence: string;
 };
 
-const ASK = "Ask at the counter";
-
 export const breakfast: Category = {
   id: "breakfast",
   name: "Morning thaali",
@@ -65,8 +63,7 @@ export const dosa: Category = {
     { name: "Butter", price: 17 },
     { name: "Cheese", price: 17 },
     { name: "Cheesy Masala", price: 22 },
-    // TODO: chocolate dosa price
-    { name: "Chocolate", priceNote: ASK },
+    { name: "Chocolate", price: 17 },
   ],
 };
 
@@ -189,11 +186,10 @@ export const drinks: Category = {
   id: "drinks",
   name: "Drinks",
   served: "All day",
-  // TODO: prices for filter coffee, masala tea and buttermilk
   items: [
-    { name: "Filter Coffee", priceNote: ASK },
-    { name: "Masala Tea", priceNote: ASK },
-    { name: "Buttermilk", priceNote: ASK },
+    { name: "Filter Coffee", price: 4 },
+    { name: "Masala Tea", price: 4 },
+    { name: "Buttermilk", price: 3 },
   ],
 };
 
